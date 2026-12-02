@@ -17,6 +17,10 @@ namespace Soenneker.X.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("base64_encoded_encrypted_edit_message_key") is null) { _explicitNullValueBase64EncodedEncryptedEditMessageKey = default!; _explicitNullProperties?.Remove("base64_encoded_encrypted_edit_message_key"); }
+            else if (parseNode.GetChildNode("base64_encoded_encrypted_edit_message_key") is { } nullNodeBase64EncodedEncryptedEditMessageKey && nullNodeBase64EncodedEncryptedEditMessageKey.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Base64EncodedEncryptedEditMessageKey = null;
+            if (parseNode.GetChildNode("base64_encoded_encrypted_message_key") is null) { _explicitNullValueBase64EncodedEncryptedMessageKey = default!; _explicitNullProperties?.Remove("base64_encoded_encrypted_message_key"); }
+            else if (parseNode.GetChildNode("base64_encoded_encrypted_message_key") is { } nullNodeBase64EncodedEncryptedMessageKey && nullNodeBase64EncodedEncryptedMessageKey.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Base64EncodedEncryptedMessageKey = null;
             if (parseNode.GetChildNode("base64_encoded_encrypted_pmk") is null) { _explicitNullValueBase64EncodedEncryptedPmk = default!; _explicitNullProperties?.Remove("base64_encoded_encrypted_pmk"); }
             else if (parseNode.GetChildNode("base64_encoded_encrypted_pmk") is { } nullNodeBase64EncodedEncryptedPmk && nullNodeBase64EncodedEncryptedPmk.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Base64EncodedEncryptedPmk = null;
             if (parseNode.GetChildNode("message_sequence_id") is null) { _explicitNullValueMessageSequenceId = default!; _explicitNullProperties?.Remove("message_sequence_id"); }
@@ -27,7 +31,27 @@ namespace Soenneker.X.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Base64-encoded message key, encrypted with the new conversation key.</summary>
+        /// <summary>Base64-encoded per-message key of the pinned message&apos;s latest edit, wrapped with the rotated conversation key.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Base64EncodedEncryptedEditMessageKey { get => _explicitNullValueBase64EncodedEncryptedEditMessageKey; set { _explicitNullValueBase64EncodedEncryptedEditMessageKey = value; AdditionalData?.Remove("base64_encoded_encrypted_edit_message_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("base64_encoded_encrypted_edit_message_key"); else _explicitNullProperties?.Remove("base64_encoded_encrypted_edit_message_key"); } }
+        private string? _explicitNullValueBase64EncodedEncryptedEditMessageKey = default!;
+#nullable restore
+#else
+        public string Base64EncodedEncryptedEditMessageKey { get => _explicitNullValueBase64EncodedEncryptedEditMessageKey; set { _explicitNullValueBase64EncodedEncryptedEditMessageKey = value; AdditionalData?.Remove("base64_encoded_encrypted_edit_message_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("base64_encoded_encrypted_edit_message_key"); else _explicitNullProperties?.Remove("base64_encoded_encrypted_edit_message_key"); } }
+        private string _explicitNullValueBase64EncodedEncryptedEditMessageKey = default!;
+#endif
+        /// <summary>Base64-encoded per-message key of the pinned message, wrapped with the rotated conversation key.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Base64EncodedEncryptedMessageKey { get => _explicitNullValueBase64EncodedEncryptedMessageKey; set { _explicitNullValueBase64EncodedEncryptedMessageKey = value; AdditionalData?.Remove("base64_encoded_encrypted_message_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("base64_encoded_encrypted_message_key"); else _explicitNullProperties?.Remove("base64_encoded_encrypted_message_key"); } }
+        private string? _explicitNullValueBase64EncodedEncryptedMessageKey = default!;
+#nullable restore
+#else
+        public string Base64EncodedEncryptedMessageKey { get => _explicitNullValueBase64EncodedEncryptedMessageKey; set { _explicitNullValueBase64EncodedEncryptedMessageKey = value; AdditionalData?.Remove("base64_encoded_encrypted_message_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("base64_encoded_encrypted_message_key"); else _explicitNullProperties?.Remove("base64_encoded_encrypted_message_key"); } }
+        private string _explicitNullValueBase64EncodedEncryptedMessageKey = default!;
+#endif
+        /// <summary>Base64-encoded legacy pinned-message key, wrapped with the rotated conversation key.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Base64EncodedEncryptedPmk { get => _explicitNullValueBase64EncodedEncryptedPmk; set { _explicitNullValueBase64EncodedEncryptedPmk = value; AdditionalData?.Remove("base64_encoded_encrypted_pmk"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("base64_encoded_encrypted_pmk"); else _explicitNullProperties?.Remove("base64_encoded_encrypted_pmk"); } }
@@ -80,8 +104,10 @@ namespace Soenneker.X.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
+                { "base64_encoded_encrypted_edit_message_key", n => { Base64EncodedEncryptedEditMessageKey = n.GetStringValue(); } },
+                { "base64_encoded_encrypted_message_key", n => { Base64EncodedEncryptedMessageKey = n.GetStringValue(); } },
                 { "base64_encoded_encrypted_pmk", n => { Base64EncodedEncryptedPmk = n.GetStringValue(); } },
                 { "message_sequence_id", n => { MessageSequenceId = n.GetStringValue(); } },
                 { "pme_sequence_id", n => { PmeSequenceId = n.GetStringValue(); } },
@@ -94,6 +120,8 @@ namespace Soenneker.X.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("base64_encoded_encrypted_edit_message_key", Base64EncodedEncryptedEditMessageKey);
+            writer.WriteStringValue("base64_encoded_encrypted_message_key", Base64EncodedEncryptedMessageKey);
             writer.WriteStringValue("base64_encoded_encrypted_pmk", Base64EncodedEncryptedPmk);
             writer.WriteStringValue("message_sequence_id", MessageSequenceId);
             writer.WriteStringValue("pme_sequence_id", PmeSequenceId);

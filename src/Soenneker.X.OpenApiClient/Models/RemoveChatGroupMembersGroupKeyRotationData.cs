@@ -95,7 +95,7 @@ namespace Soenneker.X.OpenApiClient.Models
         public string EncryptedTitle { get => _explicitNullValueEncryptedTitle; set { _explicitNullValueEncryptedTitle = value; AdditionalData?.Remove("encrypted_title"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("encrypted_title"); else _explicitNullProperties?.Remove("encrypted_title"); } }
         private string _explicitNullValueEncryptedTitle = default!;
 #endif
-        /// <summary>Message keys re-encrypted with the rotated conversation key.</summary>
+        /// <summary>Pin keys re-wrapped with the rotated conversation key.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.X.OpenApiClient.Models.RemoveChatGroupMembersGroupKeyRotationDataRotatedPmkBundle>? RotatedPmkBundle { get => _explicitNullValueRotatedPmkBundle; set { _explicitNullValueRotatedPmkBundle = value; AdditionalData?.Remove("rotated_pmk_bundle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rotated_pmk_bundle"); else _explicitNullProperties?.Remove("rotated_pmk_bundle"); } }

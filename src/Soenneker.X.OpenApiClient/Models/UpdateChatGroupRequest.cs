@@ -117,7 +117,7 @@ namespace Soenneker.X.OpenApiClient.Models
         public List<global::Soenneker.X.OpenApiClient.Models.UpdateChatGroupRequestModifiedFieldsItem?> ModifiedFields { get => _explicitNullValueModifiedFields; set { _explicitNullValueModifiedFields = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("modified_fields"); else _explicitNullProperties?.Remove("modified_fields"); } }
         private List<global::Soenneker.X.OpenApiClient.Models.UpdateChatGroupRequestModifiedFieldsItem?> _explicitNullValueModifiedFields = default!;
 #endif
-        /// <summary>Message keys re-encrypted with the rotated conversation key.</summary>
+        /// <summary>Pin keys re-wrapped with the rotated conversation key.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.X.OpenApiClient.Models.UpdateChatGroupRotatedPmkBundle>? RotatedPmkBundle { get => _explicitNullValueRotatedPmkBundle; set { _explicitNullValueRotatedPmkBundle = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rotated_pmk_bundle"); else _explicitNullProperties?.Remove("rotated_pmk_bundle"); } }
