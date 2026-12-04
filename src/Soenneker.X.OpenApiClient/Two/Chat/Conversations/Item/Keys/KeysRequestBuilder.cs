@@ -22,7 +22,7 @@ namespace Soenneker.X.OpenApiClient.Two.Chat.Conversations.Item.Keys
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public KeysRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/2/chat/conversations/{id}/keys", pathParameters)
+        public KeysRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/2/chat/conversations/{id}/keys{?chat_conversation_key%2Efields,key_versions}", pathParameters)
         {
         }
         /// <summary>
@@ -30,8 +30,31 @@ namespace Soenneker.X.OpenApiClient.Two.Chat.Conversations.Item.Keys
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public KeysRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/2/chat/conversations/{id}/keys", rawUrl)
+        public KeysRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/2/chat/conversations/{id}/keys{?chat_conversation_key%2Efields,key_versions}", rawUrl)
         {
+        }
+        /// <summary>
+        /// Retrieves conversation encryption keys for a Chat conversation without fetching message history. Each item in `data` is a `ChatConversationKey` with `key_version`, `conversation_id`, and `encoded_event` (a Base64-encoded Thrift `MessageEvent` wrapping a `ConversationKeyChangeEvent` that the Chat XDK decodes and decrypts client-side). Every key field is returned by default, so `chat_conversation_key.fields` can be left out. Omit `key_versions` to fetch the latest conversation key; pass up to 20 comma-separated `key_versions` to fetch specific versions. Missing or unauthorized conversations stay HTTP 200 and return a `resource-not-found` or `not-authorized-for-resource` entry in `errors`, and missing `key_versions` are reported per version in `errors` alongside any found keys in `data`. For 1:1 conversations, provide the recipient&apos;s user ID or both user IDs joined by a hyphen; for groups, provide the `g`-prefixed group ID.
+        /// </summary>
+        /// <returns>A <see cref="global::Soenneker.X.OpenApiClient.Models.GetChatConversationKeysResponse"/></returns>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Soenneker.X.OpenApiClient.Models.Error">When receiving a 4XX or 5XX status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Soenneker.X.OpenApiClient.Models.GetChatConversationKeysResponse?> GetAsync(Action<RequestConfiguration<global::Soenneker.X.OpenApiClient.Two.Chat.Conversations.Item.Keys.KeysRequestBuilder.KeysRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Soenneker.X.OpenApiClient.Models.GetChatConversationKeysResponse> GetAsync(Action<RequestConfiguration<global::Soenneker.X.OpenApiClient.Two.Chat.Conversations.Item.Keys.KeysRequestBuilder.KeysRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToGetRequestInformation(requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "XXX", global::Soenneker.X.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Soenneker.X.OpenApiClient.Models.GetChatConversationKeysResponse>(requestInfo, global::Soenneker.X.OpenApiClient.Models.GetChatConversationKeysResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Adds (initializes or rotates) the encryption keys for a Chat conversation. Call this before sending messages in a new 1:1 conversation, and again with a newer key version to rotate the conversation key. For 1:1 conversations, provide the recipient&apos;s user ID as the conversation id; the server constructs the canonical conversation ID from the authenticated user and recipient. The request body must contain the conversation key version and participant keys (the conversation key encrypted for each participant using their public key).
@@ -57,6 +80,25 @@ namespace Soenneker.X.OpenApiClient.Two.Chat.Conversations.Item.Keys
                 { "XXX", global::Soenneker.X.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Soenneker.X.OpenApiClient.Models.AddConversationKeysResponse>(requestInfo, global::Soenneker.X.OpenApiClient.Models.AddConversationKeysResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Retrieves conversation encryption keys for a Chat conversation without fetching message history. Each item in `data` is a `ChatConversationKey` with `key_version`, `conversation_id`, and `encoded_event` (a Base64-encoded Thrift `MessageEvent` wrapping a `ConversationKeyChangeEvent` that the Chat XDK decodes and decrypts client-side). Every key field is returned by default, so `chat_conversation_key.fields` can be left out. Omit `key_versions` to fetch the latest conversation key; pass up to 20 comma-separated `key_versions` to fetch specific versions. Missing or unauthorized conversations stay HTTP 200 and return a `resource-not-found` or `not-authorized-for-resource` entry in `errors`, and missing `key_versions` are reported per version in `errors` alongside any found keys in `data`. For 1:1 conversations, provide the recipient&apos;s user ID or both user IDs joined by a hyphen; for groups, provide the `g`-prefixed group ID.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.X.OpenApiClient.Two.Chat.Conversations.Item.Keys.KeysRequestBuilder.KeysRequestBuilderGetQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.X.OpenApiClient.Two.Chat.Conversations.Item.Keys.KeysRequestBuilder.KeysRequestBuilderGetQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            return requestInfo;
         }
         /// <summary>
         /// Adds (initializes or rotates) the encryption keys for a Chat conversation. Call this before sending messages in a new 1:1 conversation, and again with a newer key version to rotate the conversation key. For 1:1 conversations, provide the recipient&apos;s user ID as the conversation id; the server constructs the canonical conversation ID from the authenticated user and recipient. The request body must contain the conversation key version and participant keys (the conversation key encrypted for each participant using their public key).
@@ -88,6 +130,33 @@ namespace Soenneker.X.OpenApiClient.Two.Chat.Conversations.Item.Keys
         public global::Soenneker.X.OpenApiClient.Two.Chat.Conversations.Item.Keys.KeysRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.X.OpenApiClient.Two.Chat.Conversations.Item.Keys.KeysRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Retrieves conversation encryption keys for a Chat conversation without fetching message history. Each item in `data` is a `ChatConversationKey` with `key_version`, `conversation_id`, and `encoded_event` (a Base64-encoded Thrift `MessageEvent` wrapping a `ConversationKeyChangeEvent` that the Chat XDK decodes and decrypts client-side). Every key field is returned by default, so `chat_conversation_key.fields` can be left out. Omit `key_versions` to fetch the latest conversation key; pass up to 20 comma-separated `key_versions` to fetch specific versions. Missing or unauthorized conversations stay HTTP 200 and return a `resource-not-found` or `not-authorized-for-resource` entry in `errors`, and missing `key_versions` are reported per version in `errors` alongside any found keys in `data`. For 1:1 conversations, provide the recipient&apos;s user ID or both user IDs joined by a hyphen; for groups, provide the `g`-prefixed group ID.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class KeysRequestBuilderGetQueryParameters 
+        {
+            /// <summary>A comma separated list of ChatConversationKey fields to display.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("chat_conversation_key%2Efields")]
+            public global::Soenneker.X.OpenApiClient.Models.ChatConversationKeyFieldsParameterItem[]? ChatConversationKeyFields { get; set; }
+#nullable restore
+#else
+            [QueryParameter("chat_conversation_key%2Efields")]
+            public global::Soenneker.X.OpenApiClient.Models.ChatConversationKeyFieldsParameterItem[] ChatConversationKeyFields { get; set; }
+#endif
+            /// <summary>Comma-separated positive integer conversation key versions to fetch (1-20). Omit to fetch the latest conversation key.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("key_versions")]
+            public string[]? KeyVersions { get; set; }
+#nullable restore
+#else
+            [QueryParameter("key_versions")]
+            public string[] KeyVersions { get; set; }
+#endif
         }
     }
 }

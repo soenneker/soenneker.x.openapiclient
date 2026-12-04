@@ -70,7 +70,7 @@ namespace Soenneker.X.OpenApiClient.Two.Broadcasts.Chat.Mutes
             return await RequestAdapter.SendAsync<global::Soenneker.X.OpenApiClient.Models.GetChatMutedUsersResponse>(requestInfo, global::Soenneker.X.OpenApiClient.Models.GetChatMutedUsersResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Prevents a user from posting messages in all of a broadcaster&apos;s chats. Without `broadcast_id`, the user is muted in the authenticated user&apos;s own chats. Moderators pass `broadcast_id` to mute the user in that broadcast host&apos;s chats. When `end_at_ms` is provided, the mute expires at that time.
+        /// Prevents a user from posting messages in all of a broadcaster&apos;s chats. Without `broadcast_id` or `host_id`, the user is muted in the authenticated user&apos;s own chats. Moderators pass `host_id`, or the `broadcast_id` of a live broadcast, to mute the user in that host&apos;s chats. When `end_at_ms` is provided, the mute expires at that time.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.X.OpenApiClient.Models.MuteChatUserResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -114,7 +114,7 @@ namespace Soenneker.X.OpenApiClient.Two.Broadcasts.Chat.Mutes
             return requestInfo;
         }
         /// <summary>
-        /// Prevents a user from posting messages in all of a broadcaster&apos;s chats. Without `broadcast_id`, the user is muted in the authenticated user&apos;s own chats. Moderators pass `broadcast_id` to mute the user in that broadcast host&apos;s chats. When `end_at_ms` is provided, the mute expires at that time.
+        /// Prevents a user from posting messages in all of a broadcaster&apos;s chats. Without `broadcast_id` or `host_id`, the user is muted in the authenticated user&apos;s own chats. Moderators pass `host_id`, or the `broadcast_id` of a live broadcast, to mute the user in that host&apos;s chats. When `end_at_ms` is provided, the mute expires at that time.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

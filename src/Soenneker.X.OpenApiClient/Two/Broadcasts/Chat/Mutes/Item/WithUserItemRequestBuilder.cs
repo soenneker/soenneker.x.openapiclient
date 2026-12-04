@@ -22,7 +22,7 @@ namespace Soenneker.X.OpenApiClient.Two.Broadcasts.Chat.Mutes.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithUserItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/2/broadcasts/chat/mutes/{userId}{?broadcast_id*}", pathParameters)
+        public WithUserItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/2/broadcasts/chat/mutes/{userId}{?broadcast_id*,host_id*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,11 +30,11 @@ namespace Soenneker.X.OpenApiClient.Two.Broadcasts.Chat.Mutes.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithUserItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/2/broadcasts/chat/mutes/{userId}{?broadcast_id*}", rawUrl)
+        public WithUserItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/2/broadcasts/chat/mutes/{userId}{?broadcast_id*,host_id*}", rawUrl)
         {
         }
         /// <summary>
-        /// Allows a muted user to post messages in a broadcaster&apos;s chats again. Without `broadcast_id`, the user is unmuted in the authenticated user&apos;s own chats. Moderators pass `broadcast_id` to unmute the user in that broadcast host&apos;s chats.
+        /// Allows a muted user to post messages in a broadcaster&apos;s chats again. Without `broadcast_id` or `host_id`, the user is unmuted in the authenticated user&apos;s own chats. Moderators pass `host_id`, or the `broadcast_id` of a live broadcast, to unmute the user in that host&apos;s chats.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.X.OpenApiClient.Models.UnmuteChatUserResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -57,7 +57,7 @@ namespace Soenneker.X.OpenApiClient.Two.Broadcasts.Chat.Mutes.Item
             return await RequestAdapter.SendAsync<global::Soenneker.X.OpenApiClient.Models.UnmuteChatUserResponse>(requestInfo, global::Soenneker.X.OpenApiClient.Models.UnmuteChatUserResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Allows a muted user to post messages in a broadcaster&apos;s chats again. Without `broadcast_id`, the user is unmuted in the authenticated user&apos;s own chats. Moderators pass `broadcast_id` to unmute the user in that broadcast host&apos;s chats.
+        /// Allows a muted user to post messages in a broadcaster&apos;s chats again. Without `broadcast_id` or `host_id`, the user is unmuted in the authenticated user&apos;s own chats. Moderators pass `host_id`, or the `broadcast_id` of a live broadcast, to unmute the user in that host&apos;s chats.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -85,12 +85,12 @@ namespace Soenneker.X.OpenApiClient.Two.Broadcasts.Chat.Mutes.Item
             return new global::Soenneker.X.OpenApiClient.Two.Broadcasts.Chat.Mutes.Item.WithUserItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Allows a muted user to post messages in a broadcaster&apos;s chats again. Without `broadcast_id`, the user is unmuted in the authenticated user&apos;s own chats. Moderators pass `broadcast_id` to unmute the user in that broadcast host&apos;s chats.
+        /// Allows a muted user to post messages in a broadcaster&apos;s chats again. Without `broadcast_id` or `host_id`, the user is unmuted in the authenticated user&apos;s own chats. Moderators pass `host_id`, or the `broadcast_id` of a live broadcast, to unmute the user in that host&apos;s chats.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithUserItemRequestBuilderDeleteQueryParameters 
         {
-            /// <summary>A broadcast whose host&apos;s chats the user is unmuted in.</summary>
+            /// <summary>A live broadcast whose host&apos;s chats the user is unmuted in. Cannot be combined with `host_id`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("broadcast_id")]
@@ -99,6 +99,16 @@ namespace Soenneker.X.OpenApiClient.Two.Broadcasts.Chat.Mutes.Item
 #else
             [QueryParameter("broadcast_id")]
             public string BroadcastId { get; set; }
+#endif
+            /// <summary>The host whose chats the user is unmuted in. The authenticated user must be that host or one of their moderators. The host does not need to be live. Cannot be combined with `broadcast_id`. A 64-bit signed integer.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("host_id")]
+            public string? HostId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("host_id")]
+            public string HostId { get; set; }
 #endif
         }
     }
