@@ -8,6 +8,18 @@ namespace Soenneker.X.OpenApiClient.Models
     public enum PublicKeyFieldsParameterItem
     #pragma warning restore CS1591
     {
+        [EnumMember(Value = "connected_apps")]
+        #pragma warning disable CS1591
+        ConnectedApps,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "connected_apps_binding_signature")]
+        #pragma warning disable CS1591
+        ConnectedAppsBindingSignature,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "connected_apps_version")]
+        #pragma warning disable CS1591
+        ConnectedAppsVersion,
+        #pragma warning restore CS1591
         [EnumMember(Value = "identity_public_key_signature")]
         #pragma warning disable CS1591
         IdentityPublicKeySignature,

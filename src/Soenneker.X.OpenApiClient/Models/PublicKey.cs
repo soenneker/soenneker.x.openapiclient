@@ -17,6 +17,12 @@ namespace Soenneker.X.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("connected_apps") is null) { _explicitNullValueConnectedApps = default!; _explicitNullProperties?.Remove("connected_apps"); }
+            else if (parseNode.GetChildNode("connected_apps") is { } nullNodeConnectedApps && nullNodeConnectedApps.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConnectedApps = null;
+            if (parseNode.GetChildNode("connected_apps_binding_signature") is null) { _explicitNullValueConnectedAppsBindingSignature = default!; _explicitNullProperties?.Remove("connected_apps_binding_signature"); }
+            else if (parseNode.GetChildNode("connected_apps_binding_signature") is { } nullNodeConnectedAppsBindingSignature && nullNodeConnectedAppsBindingSignature.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConnectedAppsBindingSignature = null;
+            if (parseNode.GetChildNode("connected_apps_version") is null) { _explicitNullValueConnectedAppsVersion = default!; _explicitNullProperties?.Remove("connected_apps_version"); }
+            else if (parseNode.GetChildNode("connected_apps_version") is { } nullNodeConnectedAppsVersion && nullNodeConnectedAppsVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConnectedAppsVersion = null;
             if (parseNode.GetChildNode("identity_public_key_signature") is null) { _explicitNullValueIdentityPublicKeySignature = default!; _explicitNullProperties?.Remove("identity_public_key_signature"); }
             else if (parseNode.GetChildNode("identity_public_key_signature") is { } nullNodeIdentityPublicKeySignature && nullNodeIdentityPublicKeySignature.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IdentityPublicKeySignature = null;
             if (parseNode.GetChildNode("juicebox_config") is null) { _explicitNullValueJuiceboxConfig = default!; _explicitNullProperties?.Remove("juicebox_config"); }
@@ -33,6 +39,36 @@ namespace Soenneker.X.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Connected third-party apps authorized for this user&apos;s X Chat key.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.X.OpenApiClient.Models.PublicKeyConnectedAppsItem>? ConnectedApps { get => _explicitNullValueConnectedApps; set { _explicitNullValueConnectedApps = value; AdditionalData?.Remove("connected_apps"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connected_apps"); else _explicitNullProperties?.Remove("connected_apps"); } }
+        private List<global::Soenneker.X.OpenApiClient.Models.PublicKeyConnectedAppsItem>? _explicitNullValueConnectedApps = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.X.OpenApiClient.Models.PublicKeyConnectedAppsItem> ConnectedApps { get => _explicitNullValueConnectedApps; set { _explicitNullValueConnectedApps = value; AdditionalData?.Remove("connected_apps"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connected_apps"); else _explicitNullProperties?.Remove("connected_apps"); } }
+        private List<global::Soenneker.X.OpenApiClient.Models.PublicKeyConnectedAppsItem> _explicitNullValueConnectedApps = default!;
+#endif
+        /// <summary>Signature over the connected apps list.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ConnectedAppsBindingSignature { get => _explicitNullValueConnectedAppsBindingSignature; set { _explicitNullValueConnectedAppsBindingSignature = value; AdditionalData?.Remove("connected_apps_binding_signature"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connected_apps_binding_signature"); else _explicitNullProperties?.Remove("connected_apps_binding_signature"); } }
+        private string? _explicitNullValueConnectedAppsBindingSignature = default!;
+#nullable restore
+#else
+        public string ConnectedAppsBindingSignature { get => _explicitNullValueConnectedAppsBindingSignature; set { _explicitNullValueConnectedAppsBindingSignature = value; AdditionalData?.Remove("connected_apps_binding_signature"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connected_apps_binding_signature"); else _explicitNullProperties?.Remove("connected_apps_binding_signature"); } }
+        private string _explicitNullValueConnectedAppsBindingSignature = default!;
+#endif
+        /// <summary>Version of the connected apps list.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ConnectedAppsVersion { get => _explicitNullValueConnectedAppsVersion; set { _explicitNullValueConnectedAppsVersion = value; AdditionalData?.Remove("connected_apps_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connected_apps_version"); else _explicitNullProperties?.Remove("connected_apps_version"); } }
+        private string? _explicitNullValueConnectedAppsVersion = default!;
+#nullable restore
+#else
+        public string ConnectedAppsVersion { get => _explicitNullValueConnectedAppsVersion; set { _explicitNullValueConnectedAppsVersion = value; AdditionalData?.Remove("connected_apps_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connected_apps_version"); else _explicitNullProperties?.Remove("connected_apps_version"); } }
+        private string _explicitNullValueConnectedAppsVersion = default!;
+#endif
         /// <summary>The identity_public_key_signature property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -116,8 +152,11 @@ namespace Soenneker.X.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
+                { "connected_apps", n => { ConnectedApps = n.GetCollectionOfObjectValues<global::Soenneker.X.OpenApiClient.Models.PublicKeyConnectedAppsItem>(global::Soenneker.X.OpenApiClient.Models.PublicKeyConnectedAppsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "connected_apps_binding_signature", n => { ConnectedAppsBindingSignature = n.GetStringValue(); } },
+                { "connected_apps_version", n => { ConnectedAppsVersion = n.GetStringValue(); } },
                 { "identity_public_key_signature", n => { IdentityPublicKeySignature = n.GetStringValue(); } },
                 { "juicebox_config", n => { JuiceboxConfig = n.GetObjectValue<global::Soenneker.X.OpenApiClient.Models.PublicKeyJuiceboxConfigProperty>(global::Soenneker.X.OpenApiClient.Models.PublicKeyJuiceboxConfigProperty.CreateFromDiscriminatorValue); } },
                 { "public_key", n => { PublicKeyProp = n.GetStringValue(); } },
@@ -133,6 +172,9 @@ namespace Soenneker.X.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Soenneker.X.OpenApiClient.Models.PublicKeyConnectedAppsItem>("connected_apps", ConnectedApps);
+            writer.WriteStringValue("connected_apps_binding_signature", ConnectedAppsBindingSignature);
+            writer.WriteStringValue("connected_apps_version", ConnectedAppsVersion);
             writer.WriteStringValue("identity_public_key_signature", IdentityPublicKeySignature);
             writer.WriteObjectValue<global::Soenneker.X.OpenApiClient.Models.PublicKeyJuiceboxConfigProperty>("juicebox_config", JuiceboxConfig);
             writer.WriteStringValue("public_key", PublicKeyProp);

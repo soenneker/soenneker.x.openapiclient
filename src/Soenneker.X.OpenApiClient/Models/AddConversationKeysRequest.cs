@@ -21,6 +21,8 @@ namespace Soenneker.X.OpenApiClient.Models
             else if (parseNode.GetChildNode("action_signatures") is { } nullNodeActionSignatures && nullNodeActionSignatures.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ActionSignatures = null;
             if (parseNode.GetChildNode("base64_encoded_key_rotation") is null) { _explicitNullValueBase64EncodedKeyRotation = default!; _explicitNullProperties?.Remove("base64_encoded_key_rotation"); }
             else if (parseNode.GetChildNode("base64_encoded_key_rotation") is { } nullNodeBase64EncodedKeyRotation && nullNodeBase64EncodedKeyRotation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Base64EncodedKeyRotation = null;
+            if (parseNode.GetChildNode("connected_app_conversation_keys") is null) { _explicitNullValueConnectedAppConversationKeys = default!; _explicitNullProperties?.Remove("connected_app_conversation_keys"); }
+            else if (parseNode.GetChildNode("connected_app_conversation_keys") is { } nullNodeConnectedAppConversationKeys && nullNodeConnectedAppConversationKeys.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConnectedAppConversationKeys = null;
             if (parseNode.GetChildNode("conversation_key_version") is null) { _explicitNullValueConversationKeyVersion = default!; _explicitNullProperties?.Remove("conversation_key_version"); }
             else if (parseNode.GetChildNode("conversation_key_version") is { } nullNodeConversationKeyVersion && nullNodeConversationKeyVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConversationKeyVersion = null;
             if (parseNode.GetChildNode("conversation_participant_keys") is null) { _explicitNullValueConversationParticipantKeys = default!; _explicitNullProperties?.Remove("conversation_participant_keys"); }
@@ -48,6 +50,16 @@ namespace Soenneker.X.OpenApiClient.Models
 #else
         public string Base64EncodedKeyRotation { get => _explicitNullValueBase64EncodedKeyRotation; set { _explicitNullValueBase64EncodedKeyRotation = value; AdditionalData?.Remove("base64_encoded_key_rotation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("base64_encoded_key_rotation"); else _explicitNullProperties?.Remove("base64_encoded_key_rotation"); } }
         private string _explicitNullValueBase64EncodedKeyRotation = default!;
+#endif
+        /// <summary>Encrypted conversation keys for connected apps.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.X.OpenApiClient.Models.AddConversationKeysConnectedAppConversationKeys>? ConnectedAppConversationKeys { get => _explicitNullValueConnectedAppConversationKeys; set { _explicitNullValueConnectedAppConversationKeys = value; AdditionalData?.Remove("connected_app_conversation_keys"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connected_app_conversation_keys"); else _explicitNullProperties?.Remove("connected_app_conversation_keys"); } }
+        private List<global::Soenneker.X.OpenApiClient.Models.AddConversationKeysConnectedAppConversationKeys>? _explicitNullValueConnectedAppConversationKeys = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.X.OpenApiClient.Models.AddConversationKeysConnectedAppConversationKeys> ConnectedAppConversationKeys { get => _explicitNullValueConnectedAppConversationKeys; set { _explicitNullValueConnectedAppConversationKeys = value; AdditionalData?.Remove("connected_app_conversation_keys"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connected_app_conversation_keys"); else _explicitNullProperties?.Remove("connected_app_conversation_keys"); } }
+        private List<global::Soenneker.X.OpenApiClient.Models.AddConversationKeysConnectedAppConversationKeys> _explicitNullValueConnectedAppConversationKeys = default!;
 #endif
         /// <summary>Version of the conversation encryption key (typically a timestamp in milliseconds).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -92,10 +104,11 @@ namespace Soenneker.X.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "action_signatures", n => { ActionSignatures = n.GetCollectionOfObjectValues<global::Soenneker.X.OpenApiClient.Models.AddConversationKeysActionSignatures>(global::Soenneker.X.OpenApiClient.Models.AddConversationKeysActionSignatures.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "base64_encoded_key_rotation", n => { Base64EncodedKeyRotation = n.GetStringValue(); } },
+                { "connected_app_conversation_keys", n => { ConnectedAppConversationKeys = n.GetCollectionOfObjectValues<global::Soenneker.X.OpenApiClient.Models.AddConversationKeysConnectedAppConversationKeys>(global::Soenneker.X.OpenApiClient.Models.AddConversationKeysConnectedAppConversationKeys.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "conversation_key_version", n => { ConversationKeyVersion = n.GetStringValue(); } },
                 { "conversation_participant_keys", n => { ConversationParticipantKeys = n.GetCollectionOfObjectValues<global::Soenneker.X.OpenApiClient.Models.AddConversationKeysConversationParticipantKeys>(global::Soenneker.X.OpenApiClient.Models.AddConversationKeysConversationParticipantKeys.CreateFromDiscriminatorValue)?.AsList(); } },
             };
@@ -109,6 +122,7 @@ namespace Soenneker.X.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.X.OpenApiClient.Models.AddConversationKeysActionSignatures>("action_signatures", ActionSignatures);
             writer.WriteStringValue("base64_encoded_key_rotation", Base64EncodedKeyRotation);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.X.OpenApiClient.Models.AddConversationKeysConnectedAppConversationKeys>("connected_app_conversation_keys", ConnectedAppConversationKeys);
             writer.WriteStringValue("conversation_key_version", ConversationKeyVersion);
             writer.WriteCollectionOfObjectValues<global::Soenneker.X.OpenApiClient.Models.AddConversationKeysConversationParticipantKeys>("conversation_participant_keys", ConversationParticipantKeys);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
