@@ -27,6 +27,8 @@ namespace Soenneker.X.OpenApiClient.Models
             else if (parseNode.GetChildNode("signature_version") is { } nullNodeSignatureVersion && nullNodeSignatureVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SignatureVersion = null;
             if (parseNode.GetChildNode("signing_public_key") is null) { _explicitNullValueSigningPublicKey = default!; _explicitNullProperties?.Remove("signing_public_key"); }
             else if (parseNode.GetChildNode("signing_public_key") is { } nullNodeSigningPublicKey && nullNodeSigningPublicKey.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SigningPublicKey = null;
+            if (parseNode.GetChildNode("third_party_app_signature") is null) { _explicitNullValueThirdPartyAppSignature = default!; _explicitNullProperties?.Remove("third_party_app_signature"); }
+            else if (parseNode.GetChildNode("third_party_app_signature") is { } nullNodeThirdPartyAppSignature && nullNodeThirdPartyAppSignature.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ThirdPartyAppSignature = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -81,6 +83,16 @@ namespace Soenneker.X.OpenApiClient.Models
         public string SigningPublicKey { get => _explicitNullValueSigningPublicKey; set { _explicitNullValueSigningPublicKey = value; AdditionalData?.Remove("signing_public_key"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("signing_public_key"); else _explicitNullProperties?.Remove("signing_public_key"); } }
         private string _explicitNullValueSigningPublicKey = default!;
 #endif
+        /// <summary>The third_party_app_signature property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.X.OpenApiClient.Models.MarkChatConversationReadActionSignaturesMessageEventSignatureThirdPartyAppSignature? ThirdPartyAppSignature { get => _explicitNullValueThirdPartyAppSignature; set { _explicitNullValueThirdPartyAppSignature = value; AdditionalData?.Remove("third_party_app_signature"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("third_party_app_signature"); else _explicitNullProperties?.Remove("third_party_app_signature"); } }
+        private global::Soenneker.X.OpenApiClient.Models.MarkChatConversationReadActionSignaturesMessageEventSignatureThirdPartyAppSignature? _explicitNullValueThirdPartyAppSignature = default!;
+#nullable restore
+#else
+        public global::Soenneker.X.OpenApiClient.Models.MarkChatConversationReadActionSignaturesMessageEventSignatureThirdPartyAppSignature ThirdPartyAppSignature { get => _explicitNullValueThirdPartyAppSignature; set { _explicitNullValueThirdPartyAppSignature = value; AdditionalData?.Remove("third_party_app_signature"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("third_party_app_signature"); else _explicitNullProperties?.Remove("third_party_app_signature"); } }
+        private global::Soenneker.X.OpenApiClient.Models.MarkChatConversationReadActionSignaturesMessageEventSignatureThirdPartyAppSignature _explicitNullValueThirdPartyAppSignature = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.X.OpenApiClient.Models.MarkChatConversationReadActionSignaturesMessageEventSignature"/> and sets the default values.
         /// </summary>
@@ -104,13 +116,14 @@ namespace Soenneker.X.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "message_signing_key_info_list", n => { MessageSigningKeyInfoList = n.GetCollectionOfObjectValues<global::Soenneker.X.OpenApiClient.Models.MarkChatConversationReadActionSignaturesMessageEventSignatureMessageSigningKeyInfoList>(global::Soenneker.X.OpenApiClient.Models.MarkChatConversationReadActionSignaturesMessageEventSignatureMessageSigningKeyInfoList.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "public_key_version", n => { PublicKeyVersion = n.GetStringValue(); } },
                 { "signature", n => { Signature = n.GetStringValue(); } },
                 { "signature_version", n => { SignatureVersion = n.GetStringValue(); } },
                 { "signing_public_key", n => { SigningPublicKey = n.GetStringValue(); } },
+                { "third_party_app_signature", n => { ThirdPartyAppSignature = n.GetObjectValue<global::Soenneker.X.OpenApiClient.Models.MarkChatConversationReadActionSignaturesMessageEventSignatureThirdPartyAppSignature>(global::Soenneker.X.OpenApiClient.Models.MarkChatConversationReadActionSignaturesMessageEventSignatureThirdPartyAppSignature.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -125,6 +138,7 @@ namespace Soenneker.X.OpenApiClient.Models
             writer.WriteStringValue("signature", Signature);
             writer.WriteStringValue("signature_version", SignatureVersion);
             writer.WriteStringValue("signing_public_key", SigningPublicKey);
+            writer.WriteObjectValue<global::Soenneker.X.OpenApiClient.Models.MarkChatConversationReadActionSignaturesMessageEventSignatureThirdPartyAppSignature>("third_party_app_signature", ThirdPartyAppSignature);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

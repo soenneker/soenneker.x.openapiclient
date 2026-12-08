@@ -34,7 +34,7 @@ namespace Soenneker.X.OpenApiClient.Two.Users.Item.Bookmarks.Folders.Item
         {
         }
         /// <summary>
-        /// Retrieves Posts in a specific Bookmark folder by its ID for the authenticated user.
+        /// Retrieves Posts in a specific Bookmark folder by its ID for the authenticated user. To get the next page, send `meta.next_token` as `pagination_token`, and keep paging until a response has no `next_token`; that last response can be empty. A page currently holds at most 20 Posts, even when `max_results` is higher.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.X.OpenApiClient.Models.GetUsersBookmarksByFolderIdResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -57,7 +57,7 @@ namespace Soenneker.X.OpenApiClient.Two.Users.Item.Bookmarks.Folders.Item
             return await RequestAdapter.SendAsync<global::Soenneker.X.OpenApiClient.Models.GetUsersBookmarksByFolderIdResponse>(requestInfo, global::Soenneker.X.OpenApiClient.Models.GetUsersBookmarksByFolderIdResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieves Posts in a specific Bookmark folder by its ID for the authenticated user.
+        /// Retrieves Posts in a specific Bookmark folder by its ID for the authenticated user. To get the next page, send `meta.next_token` as `pagination_token`, and keep paging until a response has no `next_token`; that last response can be empty. A page currently holds at most 20 Posts, even when `max_results` is higher.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -85,16 +85,15 @@ namespace Soenneker.X.OpenApiClient.Two.Users.Item.Bookmarks.Folders.Item
             return new global::Soenneker.X.OpenApiClient.Two.Users.Item.Bookmarks.Folders.Item.WithFolderItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Retrieves Posts in a specific Bookmark folder by its ID for the authenticated user.
+        /// Retrieves Posts in a specific Bookmark folder by its ID for the authenticated user. To get the next page, send `meta.next_token` as `pagination_token`, and keep paging until a response has no `next_token`; that last response can be empty. A page currently holds at most 20 Posts, even when `max_results` is higher.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithFolderItemRequestBuilderGetQueryParameters 
         {
-            #pragma warning disable CS1591
+            /// <summary>The most results to return in a page. A page currently holds at most 20.</summary>
             [QueryParameter("max_results")]
             public int? MaxResults { get; set; }
-            #pragma warning restore CS1591
-            /// <summary>A base32hex-encoded pagination token.</summary>
+            /// <summary>`meta.next_token` from the previous page. A 64-bit signed integer.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("pagination_token")]

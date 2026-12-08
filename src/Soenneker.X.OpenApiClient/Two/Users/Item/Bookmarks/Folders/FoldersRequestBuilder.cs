@@ -47,7 +47,7 @@ namespace Soenneker.X.OpenApiClient.Two.Users.Item.Bookmarks.Folders
         {
         }
         /// <summary>
-        /// Retrieves a list of Bookmark folders created by the authenticated user.
+        /// Retrieves a list of Bookmark folders created by the authenticated user. To get the next page, send `meta.next_token` as `pagination_token`; the last page has no `next_token`. A page currently holds at most 20 folders, even when `max_results` is higher.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.X.OpenApiClient.Models.GetUsersBookmarkFoldersResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -95,7 +95,7 @@ namespace Soenneker.X.OpenApiClient.Two.Users.Item.Bookmarks.Folders
             return await RequestAdapter.SendAsync<global::Soenneker.X.OpenApiClient.Models.CreateUsersBookmarkFolderResponse>(requestInfo, global::Soenneker.X.OpenApiClient.Models.CreateUsersBookmarkFolderResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieves a list of Bookmark folders created by the authenticated user.
+        /// Retrieves a list of Bookmark folders created by the authenticated user. To get the next page, send `meta.next_token` as `pagination_token`; the last page has no `next_token`. A page currently holds at most 20 folders, even when `max_results` is higher.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -145,16 +145,15 @@ namespace Soenneker.X.OpenApiClient.Two.Users.Item.Bookmarks.Folders
             return new global::Soenneker.X.OpenApiClient.Two.Users.Item.Bookmarks.Folders.FoldersRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Retrieves a list of Bookmark folders created by the authenticated user.
+        /// Retrieves a list of Bookmark folders created by the authenticated user. To get the next page, send `meta.next_token` as `pagination_token`; the last page has no `next_token`. A page currently holds at most 20 folders, even when `max_results` is higher.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class FoldersRequestBuilderGetQueryParameters 
         {
-            #pragma warning disable CS1591
+            /// <summary>The most results to return in a page. A page currently holds at most 20.</summary>
             [QueryParameter("max_results")]
             public int? MaxResults { get; set; }
-            #pragma warning restore CS1591
-            /// <summary>A base32hex-encoded pagination token.</summary>
+            /// <summary>`meta.next_token` from the previous page. A 64-bit signed integer.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("pagination_token")]

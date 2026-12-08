@@ -97,7 +97,7 @@ namespace Soenneker.X.OpenApiClient.Models
         /// <summary>The is_trusted property</summary>
         public bool? IsTrusted { get => _explicitNullValueIsTrusted; set { _explicitNullValueIsTrusted = value; AdditionalData?.Remove("is_trusted"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_trusted"); else _explicitNullProperties?.Remove("is_trusted"); } }
         private bool? _explicitNullValueIsTrusted = default!;
-        /// <summary>Usually present on encrypted events; unencrypted events have none. Treat an encrypted event without one as unverified.</summary>
+        /// <summary>Usually present on encrypted events and signed read receipts; unencrypted events have none. Includes `third_party_app_signature` when signed by a connected app. Treat an encrypted event without one as unverified.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.X.OpenApiClient.Models.ChatMessageEventMessageEventSignatureProperty? MessageEventSignature { get => _explicitNullValueMessageEventSignature; set { _explicitNullValueMessageEventSignature = value; AdditionalData?.Remove("message_event_signature"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("message_event_signature"); else _explicitNullProperties?.Remove("message_event_signature"); } }

@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.X.OpenApiClient.Models
 {
     /// <summary>
-    /// Usually present on encrypted events; unencrypted events have none. Treat an encrypted event without one as unverified.
+    /// Usually present on encrypted events and signed read receipts; unencrypted events have none. Includes `third_party_app_signature` when signed by a connected app. Treat an encrypted event without one as unverified.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ChatMessageEventMessageEventSignatureProperty : IAdditionalDataHolder, IParsable
