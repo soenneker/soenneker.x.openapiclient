@@ -34,7 +34,7 @@ namespace Soenneker.X.OpenApiClient.Two.Chat.Conversations.Item.Screen_capture
         {
         }
         /// <summary>
-        /// Turns screenshot blocking or screenshot detection on or off in a Chat conversation, for every participant. In a group conversation, only admins can change these settings. Each request changes one setting: send either blocking or detection. For 1:1 conversations, provide the recipient&apos;s user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.
+        /// Turns screenshot blocking or screenshot detection on or off in a Chat conversation, for every participant. In a group conversation, only admins can change these settings. Each request changes one setting: send either blocking or detection. For 1:1 conversations, provide the recipient&apos;s user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies message_event_signature.third_party_app_signature in blocking_action_signatures or detection_action_signatures with all top-level signature fields omitted.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.X.OpenApiClient.Models.UpdateChatConversationScreenCaptureResponse"/></returns>
         /// <param name="body">At least one of `blocking`, `detection` is required.</param>
@@ -59,7 +59,7 @@ namespace Soenneker.X.OpenApiClient.Two.Chat.Conversations.Item.Screen_capture
             return await RequestAdapter.SendAsync<global::Soenneker.X.OpenApiClient.Models.UpdateChatConversationScreenCaptureResponse>(requestInfo, global::Soenneker.X.OpenApiClient.Models.UpdateChatConversationScreenCaptureResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Turns screenshot blocking or screenshot detection on or off in a Chat conversation, for every participant. In a group conversation, only admins can change these settings. Each request changes one setting: send either blocking or detection. For 1:1 conversations, provide the recipient&apos;s user ID; the server constructs the canonical conversation ID from the authenticated user and recipient.
+        /// Turns screenshot blocking or screenshot detection on or off in a Chat conversation, for every participant. In a group conversation, only admins can change these settings. Each request changes one setting: send either blocking or detection. For 1:1 conversations, provide the recipient&apos;s user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies message_event_signature.third_party_app_signature in blocking_action_signatures or detection_action_signatures with all top-level signature fields omitted.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">At least one of `blocking`, `detection` is required.</param>

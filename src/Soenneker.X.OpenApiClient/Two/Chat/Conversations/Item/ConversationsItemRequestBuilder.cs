@@ -160,7 +160,7 @@ namespace Soenneker.X.OpenApiClient.Two.Chat.Conversations.Item
         {
         }
         /// <summary>
-        /// Deletes a Chat conversation for the authenticated user only; other participants keep it. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient&apos;s user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Deleting a pending message request&apos;s conversation deletes the request, like Delete in the X app. Legacy route: prefer `POST /2/chat/conversations/{id}/delete`, which takes the same request and returns the same response.
+        /// Deletes a Chat conversation for the authenticated user only; other participants keep it. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient&apos;s user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Deleting a pending message request&apos;s conversation deletes the request, like Delete in the X app. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted. Legacy route: prefer `POST /2/chat/conversations/{id}/delete`, which takes the same request and returns the same response.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.X.OpenApiClient.Models.DeleteChatConversationLegacyResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -233,7 +233,7 @@ namespace Soenneker.X.OpenApiClient.Two.Chat.Conversations.Item
             return await RequestAdapter.SendAsync<global::Soenneker.X.OpenApiClient.Models.UpdateChatGroupResponse>(requestInfo, global::Soenneker.X.OpenApiClient.Models.UpdateChatGroupResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes a Chat conversation for the authenticated user only; other participants keep it. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient&apos;s user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Deleting a pending message request&apos;s conversation deletes the request, like Delete in the X app. Legacy route: prefer `POST /2/chat/conversations/{id}/delete`, which takes the same request and returns the same response.
+        /// Deletes a Chat conversation for the authenticated user only; other participants keep it. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient&apos;s user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. Deleting a pending message request&apos;s conversation deletes the request, like Delete in the X app. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted. Legacy route: prefer `POST /2/chat/conversations/{id}/delete`, which takes the same request and returns the same response.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -6,6 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.X.OpenApiClient.Models;
 using Soenneker.X.OpenApiClient.Two.Notes.Evaluate;
 using Soenneker.X.OpenApiClient.Two.Notes.Item;
+using Soenneker.X.OpenApiClient.Two.Notes.Quota;
 using Soenneker.X.OpenApiClient.Two.Notes.Search;
 using System.Collections.Generic;
 using System.IO;
@@ -24,6 +25,11 @@ namespace Soenneker.X.OpenApiClient.Two.Notes
         public global::Soenneker.X.OpenApiClient.Two.Notes.Evaluate.EvaluateRequestBuilder Evaluate
         {
             get => new global::Soenneker.X.OpenApiClient.Two.Notes.Evaluate.EvaluateRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The quota property</summary>
+        public global::Soenneker.X.OpenApiClient.Two.Notes.Quota.QuotaRequestBuilder Quota
+        {
+            get => new global::Soenneker.X.OpenApiClient.Two.Notes.Quota.QuotaRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The search property</summary>
         public global::Soenneker.X.OpenApiClient.Two.Notes.Search.SearchRequestBuilder Search
