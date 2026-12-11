@@ -209,8 +209,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
               "users.read",
+              "dm.write",
               "dm.read",
               "tweet.read"
             ]
@@ -282,10 +282,10 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "dm.read",
               "tweet.read",
-              "dm.write"
+              "dm.write",
+              "users.read"
             ]
           },
           {
@@ -1556,8 +1556,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "broadcast.read",
+              "tweet.read",
               "users.read"
             ]
           },
@@ -1613,8 +1613,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -1883,8 +1883,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -2030,8 +2030,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -2220,8 +2220,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -2279,8 +2279,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -2617,8 +2617,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -2755,8 +2755,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -2892,8 +2892,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -3747,8 +3747,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.read",
-              "users.read"
+              "users.read",
+              "dm.read"
             ]
           },
           {
@@ -3943,9 +3943,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
-              "dm.write"
+              "dm.write",
+              "tweet.read"
             ]
           },
           {
@@ -4014,8 +4014,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "tweet.read",
-              "dm.read"
+              "dm.read",
+              "tweet.read"
             ]
           },
           {
@@ -4167,8 +4167,8 @@
           {
             "OAuth2UserToken": [
               "dm.read",
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -4239,8 +4239,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "dm.write",
-              "users.read"
+              "users.read",
+              "dm.write"
             ]
           },
           {
@@ -4323,8 +4323,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "tweet.read",
-              "dm.write"
+              "dm.write",
+              "tweet.read"
             ]
           },
           {
@@ -4407,8 +4407,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "users.read",
-              "dm.write"
+              "dm.write",
+              "users.read"
             ]
           },
           {
@@ -4480,9 +4480,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
-              "dm.write"
+              "dm.write",
+              "users.read"
             ]
           },
           {
@@ -4555,8 +4555,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "dm.write",
-              "tweet.read"
+              "tweet.read",
+              "dm.write"
             ]
           },
           {
@@ -4702,9 +4702,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
+              "users.read",
               "tweet.read",
-              "users.read"
+              "dm.write"
             ]
           },
           {
@@ -4774,9 +4774,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "dm.write",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -4849,8 +4849,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "users.read",
-              "dm.write"
+              "dm.write",
+              "users.read"
             ]
           },
           {
@@ -5008,8 +5008,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
+              "tweet.read",
               "dm.write"
             ]
           },
@@ -5082,9 +5082,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
               "tweet.read",
-              "users.read"
+              "users.read",
+              "dm.write"
             ]
           },
           {
@@ -5159,9 +5159,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.read",
               "users.read",
-              "tweet.read"
+              "tweet.read",
+              "dm.read"
             ]
           },
           {
@@ -5233,9 +5233,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "users.read",
-              "dm.write",
-              "tweet.read"
+              "dm.write"
             ]
           },
           {
@@ -5458,8 +5458,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "dm.write",
+              "tweet.read",
               "users.read"
             ]
           },
@@ -5531,9 +5531,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "dm.write",
               "users.read",
-              "dm.write"
+              "tweet.read"
             ]
           },
           {
@@ -5604,8 +5604,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
+              "users.read",
               "dm.write"
             ]
           },
@@ -5678,9 +5678,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "dm.write",
               "users.read",
-              "dm.write"
+              "tweet.read"
             ]
           },
           {
@@ -5752,8 +5752,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
+              "tweet.read",
               "dm.write"
             ]
           },
@@ -5837,9 +5837,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "dm.write",
               "tweet.read",
-              "users.read",
-              "dm.write"
+              "users.read"
             ]
           },
           {
@@ -5927,7 +5927,7 @@
           "Chat"
         ],
         "summary": "Mute a Chat Conversation",
-        "description": "Mutes notifications for a Chat conversation for the authenticated user only. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient\u0027s user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.",
+        "description": "Mutes notifications for a Chat conversation for the authenticated user only. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient\u0027s user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. A connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.",
         "externalDocs": {
           "url": "https://developer.x.com/"
         },
@@ -5984,9 +5984,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "users.read",
-              "dm.write",
-              "tweet.read"
+              "dm.write"
             ]
           },
           {
@@ -6133,8 +6133,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "dm.write",
+              "tweet.read",
               "users.read"
             ]
           },
@@ -6207,8 +6207,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
+              "users.read",
               "dm.write"
             ]
           },
@@ -6344,9 +6344,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
               "tweet.read",
-              "users.read"
+              "users.read",
+              "dm.write"
             ]
           },
           {
@@ -6361,7 +6361,7 @@
           "Chat"
         ],
         "summary": "Unmute a Chat Conversation",
-        "description": "Unmutes notifications for a Chat conversation for the authenticated user only. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient\u0027s user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.",
+        "description": "Unmutes notifications for a Chat conversation for the authenticated user only. Works for group and 1:1 conversations. For 1:1 conversations, provide the recipient\u0027s user ID; the server constructs the canonical conversation ID from the authenticated user and recipient. A connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.",
         "externalDocs": {
           "url": "https://developer.x.com/"
         },
@@ -6418,8 +6418,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
+              "users.read",
               "dm.write"
             ]
           },
@@ -6482,8 +6482,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "tweet.read",
-              "dm.write"
+              "dm.write",
+              "tweet.read"
             ]
           },
           {
@@ -6543,7 +6543,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -6618,7 +6618,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -6689,7 +6689,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -6756,7 +6756,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -6841,8 +6841,8 @@
           {
             "OAuth2UserToken": [
               "dm.read",
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -6907,9 +6907,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "dm.read",
               "tweet.read",
-              "users.read",
-              "dm.read"
+              "users.read"
             ]
           },
           {
@@ -6971,9 +6971,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
               "users.read",
-              "tweet.read"
+              "tweet.read",
+              "dm.write"
             ]
           },
           {
@@ -7028,9 +7028,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "dm.read",
-              "users.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -7088,9 +7088,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "dm.write",
               "users.read",
-              "dm.write"
+              "tweet.read"
             ]
           },
           {
@@ -7242,8 +7242,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "list.read",
               "tweet.read",
+              "list.read",
               "users.read"
             ]
           },
@@ -8388,8 +8388,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "dm.read",
+              "tweet.read",
               "users.read"
             ]
           },
@@ -8492,8 +8492,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.read",
               "users.read",
+              "dm.read",
               "tweet.read"
             ]
           },
@@ -8624,8 +8624,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "dm.read",
+              "users.read",
               "tweet.read"
             ]
           },
@@ -9080,10 +9080,10 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "list.read",
               "users.read",
-              "list.write",
-              "tweet.read"
+              "list.write"
             ]
           },
           {
@@ -9147,8 +9147,8 @@
           {
             "OAuth2UserToken": [
               "list.write",
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -9216,8 +9216,8 @@
           {
             "OAuth2UserToken": [
               "list.read",
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -9381,8 +9381,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
+              "users.read",
               "list.read"
             ]
           },
@@ -9547,8 +9547,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "list.write",
               "tweet.read",
+              "list.write",
               "users.read"
             ]
           },
@@ -9623,9 +9623,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "users.read",
-              "list.write",
-              "tweet.read"
+              "list.write"
             ]
           },
           {
@@ -9723,9 +9723,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "list.read",
-              "users.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -10434,7 +10434,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -10494,7 +10494,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -10552,7 +10552,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -10623,7 +10623,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -10686,7 +10686,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -10746,7 +10746,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -10820,7 +10820,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -10882,7 +10882,7 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "media.write"
+              "media"
             ]
           },
           {
@@ -11098,8 +11098,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -11610,8 +11610,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "tweet.write",
-              "users.read"
+              "users.read",
+              "tweet.write"
             ]
           },
           {
@@ -11678,8 +11678,8 @@
           {
             "OAuth2UserToken": [
               "tweet.write",
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -11738,9 +11738,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "tweet.write",
-              "tweet.read",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -11959,8 +11959,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -12219,8 +12219,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "users.read",
-              "space.read"
+              "space.read",
+              "users.read"
             ]
           },
           {
@@ -12296,9 +12296,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "space.read",
               "tweet.read",
-              "users.read",
-              "space.read"
+              "users.read"
             ]
           },
           {
@@ -12390,9 +12390,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "space.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -12462,9 +12462,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "space.read",
               "tweet.read",
-              "users.read"
+              "users.read",
+              "space.read"
             ]
           },
           {
@@ -12554,9 +12554,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "users.read",
-              "space.read",
-              "tweet.read"
+              "space.read"
             ]
           }
         ]
@@ -12651,9 +12651,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "tweet.read",
               "space.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -12857,8 +12857,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -12927,9 +12927,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "tweet.read",
               "tweet.write",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -15540,8 +15540,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -15633,8 +15633,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "like.read",
               "tweet.read",
+              "like.read",
               "users.read"
             ]
           },
@@ -15839,8 +15839,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -15941,8 +15941,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -16018,9 +16018,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "tweet.moderate.write",
               "users.read",
-              "tweet.moderate.write"
+              "tweet.read"
             ]
           },
           {
@@ -16346,8 +16346,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -16494,8 +16494,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -16573,9 +16573,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "follows.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -16653,9 +16653,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "follows.read",
               "users.read",
-              "tweet.read",
-              "follows.read"
+              "tweet.read"
             ]
           },
           {
@@ -16707,8 +16707,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -17122,8 +17122,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -17213,9 +17213,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "block.read",
               "users.read",
-              "block.read"
+              "tweet.read"
             ]
           },
           {
@@ -17283,8 +17283,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
+              "tweet.read",
               "block.write"
             ]
           },
@@ -17383,9 +17383,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "bookmark.read",
               "users.read",
-              "bookmark.read"
+              "tweet.read"
             ]
           },
           {
@@ -17534,8 +17534,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "bookmark.read"
+              "bookmark.read",
+              "users.read"
             ]
           },
           {
@@ -17615,8 +17615,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "bookmark.write"
+              "bookmark.write",
+              "users.read"
             ]
           }
         ]
@@ -17781,8 +17781,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "bookmark.write",
-              "users.read"
+              "users.read",
+              "bookmark.write"
             ]
           }
         ]
@@ -17915,8 +17915,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -17985,8 +17985,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -18132,8 +18132,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -18193,9 +18193,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
+              "users.read",
               "tweet.read",
-              "users.read"
+              "dm.write"
             ]
           },
           {
@@ -18419,8 +18419,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "list.write",
-              "tweet.read"
+              "tweet.read",
+              "list.write"
             ]
           },
           {
@@ -18494,9 +18494,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "list.write",
               "users.read",
-              "list.write"
+              "tweet.read"
             ]
           },
           {
@@ -18585,9 +18585,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "follows.read",
-              "users.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -18679,9 +18679,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "follows.read",
-              "users.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -18752,9 +18752,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "follows.write",
               "users.read",
-              "follows.write"
+              "tweet.read"
             ]
           },
           {
@@ -18852,8 +18852,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "users.read",
-              "like.read"
+              "like.read",
+              "users.read"
             ]
           },
           {
@@ -18923,9 +18923,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "tweet.read",
-              "like.write",
-              "users.read"
+              "like.write"
             ]
           },
           {
@@ -19086,8 +19086,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "users.read",
-              "list.read"
+              "list.read",
+              "users.read"
             ]
           },
           {
@@ -19221,8 +19221,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -19312,9 +19312,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "users.read",
-              "mute.read",
-              "tweet.read"
+              "mute.read"
             ]
           },
           {
@@ -19382,8 +19382,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "mute.write",
+              "users.read",
               "tweet.read"
             ]
           },
@@ -19546,9 +19546,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "list.read",
               "users.read",
-              "list.read"
+              "tweet.read"
             ]
           },
           {
@@ -19619,9 +19619,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "users.read",
-              "list.write",
-              "tweet.read"
+              "list.write"
             ]
           },
           {
@@ -19695,9 +19695,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "list.write",
               "tweet.read",
-              "list.write"
+              "users.read"
             ]
           },
           {
@@ -19764,9 +19764,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "dm.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -19837,9 +19837,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
-              "dm.write"
+              "dm.write",
+              "users.read"
             ]
           },
           {
@@ -19912,9 +19912,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "users.read",
-              "tweet.write",
-              "tweet.read"
+              "tweet.write"
             ]
           },
           {
@@ -19986,8 +19986,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
+              "users.read",
               "tweet.write"
             ]
           },
@@ -20186,8 +20186,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -20620,8 +20620,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -20698,9 +20698,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "users.read",
-              "block.write",
-              "tweet.read"
+              "block.write"
             ]
           },
           {
@@ -20774,8 +20774,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "follows.write",
               "users.read",
+              "follows.write",
               "tweet.read"
             ]
           },
@@ -20850,9 +20850,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "mute.write",
-              "users.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -21305,11 +21305,6 @@
         }
       },
       "AddChatGroupAdminsActionSignaturesMessageEventSignature": {
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "type": "object",
         "properties": {
           "message_signing_key_info_list": {
@@ -21338,6 +21333,9 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "$ref": "#/components/schemas/AddChatGroupAdminsActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -21355,6 +21353,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "AddChatGroupAdminsActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "type": "object",
+        "properties": {
+          "client_application_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app."
+          },
+          "owner_user_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner."
+          },
+          "public_key_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the connected app\u0027s public key used for signing."
+          },
+          "signature": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9\u002B/=_-]\u002B$",
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app."
+          },
+          "signature_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the signature algorithm."
           }
         }
       },
@@ -21438,11 +21472,6 @@
         }
       },
       "AddChatGroupMembersActionSignaturesMessageEventSignature": {
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "type": "object",
         "properties": {
           "message_signing_key_info_list": {
@@ -21471,6 +21500,9 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "$ref": "#/components/schemas/AddChatGroupMembersActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -21488,6 +21520,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "AddChatGroupMembersActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "type": "object",
+        "properties": {
+          "client_application_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app."
+          },
+          "owner_user_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner."
+          },
+          "public_key_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the connected app\u0027s public key used for signing."
+          },
+          "signature": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9\u002B/=_-]\u002B$",
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app."
+          },
+          "signature_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the signature algorithm."
           }
         }
       },
@@ -21540,6 +21608,10 @@
           "encrypted_avatar_url": {
             "type": "string",
             "description": "Re-encrypted group avatar URL with new conversation key."
+          },
+          "encrypted_description": {
+            "type": "string",
+            "description": "Re-encrypted group description with new conversation key."
           },
           "encrypted_title": {
             "type": "string",
@@ -22275,11 +22347,6 @@
         }
       },
       "ApproveChatGroupAdminRequestActionSignaturesMessageEventSignature": {
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "type": "object",
         "properties": {
           "message_signing_key_info_list": {
@@ -22308,6 +22375,9 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "$ref": "#/components/schemas/ApproveChatGroupAdminRequestActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -22325,6 +22395,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "ApproveChatGroupAdminRequestActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "type": "object",
+        "properties": {
+          "client_application_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app."
+          },
+          "owner_user_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner."
+          },
+          "public_key_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the connected app\u0027s public key used for signing."
+          },
+          "signature": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9\u002B/=_-]\u002B$",
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app."
+          },
+          "signature_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the signature algorithm."
           }
         }
       },
@@ -24291,11 +24397,6 @@
         }
       },
       "CreateChatConversationActionSignaturesMessageEventSignature": {
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "type": "object",
         "properties": {
           "message_signing_key_info_list": {
@@ -24324,6 +24425,9 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "$ref": "#/components/schemas/CreateChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -24341,6 +24445,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "CreateChatConversationActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "type": "object",
+        "properties": {
+          "client_application_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app."
+          },
+          "owner_user_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner."
+          },
+          "public_key_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the connected app\u0027s public key used for signing."
+          },
+          "signature": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9\u002B/=_-]\u002B$",
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app."
+          },
+          "signature_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the signature algorithm."
           }
         }
       },
@@ -24492,11 +24632,6 @@
         }
       },
       "CreateChatGroupAdminRequestActionSignaturesMessageEventSignature": {
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "type": "object",
         "properties": {
           "message_signing_key_info_list": {
@@ -24525,6 +24660,9 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "$ref": "#/components/schemas/CreateChatGroupAdminRequestActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -24542,6 +24680,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "CreateChatGroupAdminRequestActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "type": "object",
+        "properties": {
+          "client_application_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app."
+          },
+          "owner_user_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner."
+          },
+          "public_key_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the connected app\u0027s public key used for signing."
+          },
+          "signature": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9\u002B/=_-]\u002B$",
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app."
+          },
+          "signature_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the signature algorithm."
           }
         }
       },
@@ -24613,11 +24787,6 @@
         }
       },
       "CreateChatGroupJoinRequestActionSignaturesMessageEventSignature": {
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "type": "object",
         "properties": {
           "message_signing_key_info_list": {
@@ -24646,6 +24815,9 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "$ref": "#/components/schemas/CreateChatGroupJoinRequestActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -24663,6 +24835,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "CreateChatGroupJoinRequestActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "type": "object",
+        "properties": {
+          "client_application_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app."
+          },
+          "owner_user_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner."
+          },
+          "public_key_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the connected app\u0027s public key used for signing."
+          },
+          "signature": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9\u002B/=_-]\u002B$",
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app."
+          },
+          "signature_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the signature algorithm."
           }
         }
       },
@@ -28201,11 +28409,6 @@
         }
       },
       "DisableChatGroupInviteActionSignaturesMessageEventSignature": {
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "type": "object",
         "properties": {
           "message_signing_key_info_list": {
@@ -28234,6 +28437,9 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "$ref": "#/components/schemas/DisableChatGroupInviteActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -28251,6 +28457,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "DisableChatGroupInviteActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "type": "object",
+        "properties": {
+          "client_application_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app."
+          },
+          "owner_user_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner."
+          },
+          "public_key_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the connected app\u0027s public key used for signing."
+          },
+          "signature": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9\u002B/=_-]\u002B$",
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app."
+          },
+          "signature_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the signature algorithm."
           }
         }
       },
@@ -28420,11 +28662,6 @@
         }
       },
       "EnableChatGroupInviteActionSignaturesMessageEventSignature": {
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "type": "object",
         "properties": {
           "message_signing_key_info_list": {
@@ -28453,6 +28690,9 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "$ref": "#/components/schemas/EnableChatGroupInviteActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -28470,6 +28710,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "EnableChatGroupInviteActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "type": "object",
+        "properties": {
+          "client_application_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app."
+          },
+          "owner_user_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner."
+          },
+          "public_key_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the connected app\u0027s public key used for signing."
+          },
+          "signature": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9\u002B/=_-]\u002B$",
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app."
+          },
+          "signature_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the signature algorithm."
           }
         }
       },
@@ -35226,11 +35502,6 @@
         }
       },
       "RejectChatGroupAdminRequestActionSignaturesMessageEventSignature": {
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "type": "object",
         "properties": {
           "message_signing_key_info_list": {
@@ -35259,6 +35530,9 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "$ref": "#/components/schemas/RejectChatGroupAdminRequestActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -35276,6 +35550,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "RejectChatGroupAdminRequestActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "type": "object",
+        "properties": {
+          "client_application_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app."
+          },
+          "owner_user_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner."
+          },
+          "public_key_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the connected app\u0027s public key used for signing."
+          },
+          "signature": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9\u002B/=_-]\u002B$",
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app."
+          },
+          "signature_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the signature algorithm."
           }
         }
       },
@@ -35347,11 +35657,6 @@
         }
       },
       "RejectChatGroupJoinRequestsActionSignaturesMessageEventSignature": {
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "type": "object",
         "properties": {
           "message_signing_key_info_list": {
@@ -35380,6 +35685,9 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "$ref": "#/components/schemas/RejectChatGroupJoinRequestsActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -35397,6 +35705,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "RejectChatGroupJoinRequestsActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "type": "object",
+        "properties": {
+          "client_application_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app."
+          },
+          "owner_user_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner."
+          },
+          "public_key_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the connected app\u0027s public key used for signing."
+          },
+          "signature": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9\u002B/=_-]\u002B$",
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app."
+          },
+          "signature_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the signature algorithm."
           }
         }
       },
@@ -35480,11 +35824,6 @@
         }
       },
       "RemoveChatGroupAdminsActionSignaturesMessageEventSignature": {
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "type": "object",
         "properties": {
           "message_signing_key_info_list": {
@@ -35513,6 +35852,9 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "$ref": "#/components/schemas/RemoveChatGroupAdminsActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -35530,6 +35872,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "RemoveChatGroupAdminsActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "type": "object",
+        "properties": {
+          "client_application_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app."
+          },
+          "owner_user_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner."
+          },
+          "public_key_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the connected app\u0027s public key used for signing."
+          },
+          "signature": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9\u002B/=_-]\u002B$",
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app."
+          },
+          "signature_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the signature algorithm."
           }
         }
       },
@@ -35613,11 +35991,6 @@
         }
       },
       "RemoveChatGroupMembersActionSignaturesMessageEventSignature": {
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "type": "object",
         "properties": {
           "message_signing_key_info_list": {
@@ -35646,6 +36019,9 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "$ref": "#/components/schemas/RemoveChatGroupMembersActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -35663,6 +36039,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "RemoveChatGroupMembersActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "type": "object",
+        "properties": {
+          "client_application_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app."
+          },
+          "owner_user_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner."
+          },
+          "public_key_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the connected app\u0027s public key used for signing."
+          },
+          "signature": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9\u002B/=_-]\u002B$",
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app."
+          },
+          "signature_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the signature algorithm."
           }
         }
       },
@@ -38602,11 +39014,6 @@
         }
       },
       "UpdateChatGroupActionSignaturesMessageEventSignature": {
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "type": "object",
         "properties": {
           "message_signing_key_info_list": {
@@ -38635,6 +39042,9 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "$ref": "#/components/schemas/UpdateChatGroupActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -38652,6 +39062,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "UpdateChatGroupActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "type": "object",
+        "properties": {
+          "client_application_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app."
+          },
+          "owner_user_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner."
+          },
+          "public_key_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the connected app\u0027s public key used for signing."
+          },
+          "signature": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9\u002B/=_-]\u002B$",
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app."
+          },
+          "signature_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the signature algorithm."
           }
         }
       },
@@ -38684,11 +39130,6 @@
         }
       },
       "UpdateChatGroupAdminSettingsActionSignaturesMessageEventSignature": {
-        "required": [
-          "signature",
-          "public_key_version",
-          "signature_version"
-        ],
         "type": "object",
         "properties": {
           "message_signing_key_info_list": {
@@ -38717,6 +39158,9 @@
           "signing_public_key": {
             "type": "string",
             "description": "The public key used for signing."
+          },
+          "third_party_app_signature": {
+            "$ref": "#/components/schemas/UpdateChatGroupAdminSettingsActionSignaturesMessageEventSignatureThirdPartyAppSignature"
           }
         }
       },
@@ -38734,6 +39178,42 @@
           "signing_public_key": {
             "type": "string",
             "description": "The signing public key."
+          }
+        }
+      },
+      "UpdateChatGroupAdminSettingsActionSignaturesMessageEventSignatureThirdPartyAppSignature": {
+        "required": [
+          "signature",
+          "public_key_version",
+          "signature_version"
+        ],
+        "type": "object",
+        "properties": {
+          "client_application_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional client application ID of the connected app; when provided, it must match the calling app."
+          },
+          "owner_user_id": {
+            "pattern": "^[0-9]{1,19}$",
+            "type": "string",
+            "description": "Optional user ID of the account that owns the connected app; when provided, it must match the app owner."
+          },
+          "public_key_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the connected app\u0027s public key used for signing."
+          },
+          "signature": {
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9\u002B/=_-]\u002B$",
+            "type": "string",
+            "description": "Base64-encoded signature produced by the connected app."
+          },
+          "signature_version": {
+            "pattern": "^[0-9]\u002B$",
+            "type": "string",
+            "description": "The version of the signature algorithm."
           }
         }
       },
@@ -57899,9 +58379,9 @@
               "like.write": "Like and unlike Posts on your behalf.",
               "list.read": "View Lists, members, and followers of Lists you created or are a member of, including private Lists.",
               "list.write": "Create and manage Lists on your behalf.",
+              "media": "Upload and access media, such as photos and videos, on your behalf.",
               "media.library.read": "View your media library, its analytics, and its monetization settings.",
               "media.library.write": "Add media to your media library and manage its monetization settings.",
-              "media.write": "Upload media, such as photos and videos, on your behalf.",
               "mute.read": "View accounts you have muted.",
               "mute.write": "Mute and unmute accounts on your behalf.",
               "offline.access": "Request a refresh token for the app.",

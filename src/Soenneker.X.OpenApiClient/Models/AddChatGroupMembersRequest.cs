@@ -25,6 +25,8 @@ namespace Soenneker.X.OpenApiClient.Models
             else if (parseNode.GetChildNode("conversation_participant_keys") is { } nullNodeConversationParticipantKeys && nullNodeConversationParticipantKeys.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConversationParticipantKeys = null;
             if (parseNode.GetChildNode("encrypted_avatar_url") is null) { _explicitNullValueEncryptedAvatarUrl = default!; _explicitNullProperties?.Remove("encrypted_avatar_url"); }
             else if (parseNode.GetChildNode("encrypted_avatar_url") is { } nullNodeEncryptedAvatarUrl && nullNodeEncryptedAvatarUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EncryptedAvatarUrl = null;
+            if (parseNode.GetChildNode("encrypted_description") is null) { _explicitNullValueEncryptedDescription = default!; _explicitNullProperties?.Remove("encrypted_description"); }
+            else if (parseNode.GetChildNode("encrypted_description") is { } nullNodeEncryptedDescription && nullNodeEncryptedDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EncryptedDescription = null;
             if (parseNode.GetChildNode("encrypted_title") is null) { _explicitNullValueEncryptedTitle = default!; _explicitNullProperties?.Remove("encrypted_title"); }
             else if (parseNode.GetChildNode("encrypted_title") is { } nullNodeEncryptedTitle && nullNodeEncryptedTitle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EncryptedTitle = null;
             if (parseNode.GetChildNode("user_ids") is null) { _explicitNullValueUserIds = default!; _explicitNullProperties?.Remove("user_ids"); }
@@ -73,6 +75,16 @@ namespace Soenneker.X.OpenApiClient.Models
         public string EncryptedAvatarUrl { get => _explicitNullValueEncryptedAvatarUrl; set { _explicitNullValueEncryptedAvatarUrl = value; AdditionalData?.Remove("encrypted_avatar_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("encrypted_avatar_url"); else _explicitNullProperties?.Remove("encrypted_avatar_url"); } }
         private string _explicitNullValueEncryptedAvatarUrl = default!;
 #endif
+        /// <summary>Re-encrypted group description with new conversation key.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EncryptedDescription { get => _explicitNullValueEncryptedDescription; set { _explicitNullValueEncryptedDescription = value; AdditionalData?.Remove("encrypted_description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("encrypted_description"); else _explicitNullProperties?.Remove("encrypted_description"); } }
+        private string? _explicitNullValueEncryptedDescription = default!;
+#nullable restore
+#else
+        public string EncryptedDescription { get => _explicitNullValueEncryptedDescription; set { _explicitNullValueEncryptedDescription = value; AdditionalData?.Remove("encrypted_description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("encrypted_description"); else _explicitNullProperties?.Remove("encrypted_description"); } }
+        private string _explicitNullValueEncryptedDescription = default!;
+#endif
         /// <summary>Re-encrypted group title with new conversation key.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -116,12 +128,13 @@ namespace Soenneker.X.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "action_signatures", n => { ActionSignatures = n.GetCollectionOfObjectValues<global::Soenneker.X.OpenApiClient.Models.AddChatGroupMembersActionSignatures>(global::Soenneker.X.OpenApiClient.Models.AddChatGroupMembersActionSignatures.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "conversation_key_version", n => { ConversationKeyVersion = n.GetStringValue(); } },
                 { "conversation_participant_keys", n => { ConversationParticipantKeys = n.GetCollectionOfObjectValues<global::Soenneker.X.OpenApiClient.Models.AddChatGroupMembersConversationParticipantKeys>(global::Soenneker.X.OpenApiClient.Models.AddChatGroupMembersConversationParticipantKeys.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "encrypted_avatar_url", n => { EncryptedAvatarUrl = n.GetStringValue(); } },
+                { "encrypted_description", n => { EncryptedDescription = n.GetStringValue(); } },
                 { "encrypted_title", n => { EncryptedTitle = n.GetStringValue(); } },
                 { "user_ids", n => { UserIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
@@ -137,6 +150,7 @@ namespace Soenneker.X.OpenApiClient.Models
             writer.WriteStringValue("conversation_key_version", ConversationKeyVersion);
             writer.WriteCollectionOfObjectValues<global::Soenneker.X.OpenApiClient.Models.AddChatGroupMembersConversationParticipantKeys>("conversation_participant_keys", ConversationParticipantKeys);
             writer.WriteStringValue("encrypted_avatar_url", EncryptedAvatarUrl);
+            writer.WriteStringValue("encrypted_description", EncryptedDescription);
             writer.WriteStringValue("encrypted_title", EncryptedTitle);
             writer.WriteCollectionOfPrimitiveValues<string>("user_ids", UserIds);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
