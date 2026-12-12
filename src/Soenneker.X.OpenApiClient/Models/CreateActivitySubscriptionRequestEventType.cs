@@ -91,6 +91,10 @@ namespace Soenneker.X.OpenApiClient.Models
         #pragma warning disable CS1591
         BroadcastChatRemove,
         #pragma warning restore CS1591
+        [EnumMember(Value = "broadcast.edit")]
+        #pragma warning disable CS1591
+        BroadcastEdit,
+        #pragma warning restore CS1591
         [EnumMember(Value = "chat.received")]
         #pragma warning disable CS1591
         ChatReceived,

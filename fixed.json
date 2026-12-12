@@ -209,8 +209,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "dm.write",
+              "users.read",
               "dm.read",
               "tweet.read"
             ]
@@ -283,9 +283,9 @@
           {
             "OAuth2UserToken": [
               "dm.read",
-              "tweet.read",
               "dm.write",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -643,7 +643,7 @@
           "Activity"
         ],
         "summary": "Create X Activity Subscription",
-        "description": "Creates a subscription for an X activity event. OAuth2 user-context tokens must hold the scope matching the requested event_type: dm.read for chat.* and dm.* events, like.read for like.* events, mute.read for mute.* events, block.read for block.* events, follows.read for subscriptions.* events, and tweet.read for all other event types. OAuth 1.0a user tokens need an app with the Read, Write, and Direct Messages permission for chat.* and dm.* events. Mute and block subscriptions are actor-only: filter.user_id must identify the authenticated user and direction is not supported. subscriptions.* events require a user-context token and filter.user_id must identify the authenticated user. Optional filter.qualifiers further narrow supported chat, follow, unfollow, like, subscriptions, and trends events.",
+        "description": "Creates a subscription for an X activity event. OAuth2 user-context tokens must hold the scope matching the requested event_type: dm.read for chat.* and dm.* events, like.read for like.* events, mute.read for mute.* events, block.read for block.* events, follows.read for subscriptions.* events, broadcast.read for broadcast.* events, and tweet.read for all other event types. OAuth 1.0a user tokens need an app with the Read, Write, and Direct Messages permission for chat.* and dm.* events. Mute and block subscriptions are actor-only: filter.user_id must identify the authenticated user and direction is not supported. subscriptions.* events require a user-context token and filter.user_id must identify the authenticated user. So do broadcast.chat, broadcast.chat.remove, and broadcast.edit, which are delivered only to the broadcaster. Optional filter.qualifiers further narrow supported chat, follow, unfollow, like, subscriptions, and trends events.",
         "externalDocs": {
           "url": "https://docs.x.com/x-api/activity/create-x-activity-subscription"
         },
@@ -1447,8 +1447,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -1557,8 +1557,8 @@
           {
             "OAuth2UserToken": [
               "broadcast.read",
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -1613,8 +1613,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -1805,8 +1805,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -1883,8 +1883,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -2167,7 +2167,7 @@
           "Broadcasts"
         ],
         "summary": "Update a Scheduled Broadcast",
-        "description": "Updates a scheduled broadcast. Path \u0060:id\u0060 is the broadcast id; the body must include \u0060scheduled_broadcast_id\u0060. Re-send every field that should be kept. Passing a stream key as \u0060source_id\u0060 is deprecated and stops working when the /2/users/:id/sources and /2/users/:id/broadcasts routes reach end of life on January 1, 2027; pass the source\u0027s \u0060id\u0060 from GET /2/sources instead.",
+        "description": "Updates a scheduled broadcast before it starts. Path \u0060:id\u0060 is the broadcast id; the body must include \u0060scheduled_broadcast_id\u0060, \u0060scheduled_start_ms\u0060 and \u0060scheduled_end_ms\u0060. Other fields left out keep their values. Passing a stream key as \u0060source_id\u0060 is deprecated and stops working when the /2/users/:id/sources and /2/users/:id/broadcasts routes reach end of life on January 1, 2027; pass the source\u0027s \u0060id\u0060 from GET /2/sources instead.",
         "operationId": "UpdateScheduledBroadcast",
         "parameters": [
           {
@@ -2279,8 +2279,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -2755,8 +2755,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -2823,8 +2823,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -3747,8 +3747,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "dm.read"
+              "dm.read",
+              "users.read"
             ]
           },
           {
@@ -3819,9 +3819,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "dm.write",
-              "users.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -3943,8 +3943,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "dm.write",
+              "users.read",
               "tweet.read"
             ]
           },
@@ -4166,9 +4166,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.read",
               "tweet.read",
-              "users.read"
+              "users.read",
+              "dm.read"
             ]
           },
           {
@@ -4238,9 +4238,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
-              "dm.write"
+              "dm.write",
+              "tweet.read"
             ]
           },
           {
@@ -4323,8 +4323,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "dm.write",
-              "tweet.read"
+              "tweet.read",
+              "dm.write"
             ]
           },
           {
@@ -4480,9 +4480,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "dm.write",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -4554,9 +4554,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "dm.write",
               "users.read",
-              "tweet.read",
-              "dm.write"
+              "tweet.read"
             ]
           },
           {
@@ -4628,8 +4628,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
+              "tweet.read",
               "dm.write"
             ]
           },
@@ -4702,9 +4702,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "dm.write",
               "tweet.read",
-              "dm.write"
+              "users.read"
             ]
           },
           {
@@ -4848,9 +4848,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "users.read",
               "dm.write",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -5082,9 +5082,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "dm.write",
               "users.read",
-              "dm.write"
+              "tweet.read"
             ]
           },
           {
@@ -5160,8 +5160,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "tweet.read",
-              "dm.read"
+              "dm.read",
+              "tweet.read"
             ]
           },
           {
@@ -5233,9 +5233,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "dm.write",
               "users.read",
-              "dm.write"
+              "tweet.read"
             ]
           },
           {
@@ -5307,9 +5307,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "dm.write",
               "tweet.read",
-              "users.read",
-              "dm.write"
+              "users.read"
             ]
           },
           {
@@ -5458,9 +5458,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "dm.write",
-              "tweet.read",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -5531,9 +5531,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
               "users.read",
-              "tweet.read"
+              "tweet.read",
+              "dm.write"
             ]
           },
           {
@@ -5604,8 +5604,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
+              "tweet.read",
               "dm.write"
             ]
           },
@@ -5679,8 +5679,8 @@
           {
             "OAuth2UserToken": [
               "dm.write",
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -5752,8 +5752,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
+              "users.read",
               "dm.write"
             ]
           },
@@ -5837,9 +5837,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
+              "users.read",
               "tweet.read",
-              "users.read"
+              "dm.write"
             ]
           },
           {
@@ -5910,8 +5910,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
               "tweet.read",
+              "dm.write",
               "users.read"
             ]
           },
@@ -6060,8 +6060,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.read",
               "users.read",
+              "dm.read",
               "tweet.read"
             ]
           },
@@ -6133,9 +6133,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "dm.write",
-              "tweet.read",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -6271,8 +6271,8 @@
           {
             "OAuth2UserToken": [
               "dm.write",
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -6344,8 +6344,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
+              "tweet.read",
               "dm.write"
             ]
           },
@@ -6418,9 +6418,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "dm.write",
               "tweet.read",
-              "users.read",
-              "dm.write"
+              "users.read"
             ]
           },
           {
@@ -6481,9 +6481,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "tweet.read",
               "dm.write",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -6840,9 +6840,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "dm.read",
-              "users.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -6907,9 +6907,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "dm.read",
-              "tweet.read",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -6971,9 +6971,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "dm.write",
               "tweet.read",
-              "dm.write"
+              "users.read"
             ]
           },
           {
@@ -7028,8 +7028,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "dm.read",
+              "tweet.read",
               "users.read"
             ]
           },
@@ -7088,9 +7088,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "dm.write",
-              "users.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -7932,8 +7932,8 @@
           {
             "OAuth2UserToken": [
               "dm.write",
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -8115,8 +8115,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "dm.read",
-              "users.read"
+              "users.read",
+              "dm.read"
             ]
           },
           {
@@ -8196,8 +8196,8 @@
           {
             "OAuth2UserToken": [
               "dm.write",
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -8389,8 +8389,8 @@
           {
             "OAuth2UserToken": [
               "dm.read",
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -8552,8 +8552,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.read",
-              "dm.write"
+              "dm.write",
+              "dm.read"
             ]
           },
           {
@@ -8624,9 +8624,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.read",
               "users.read",
-              "tweet.read"
+              "tweet.read",
+              "dm.read"
             ]
           },
           {
@@ -9080,10 +9080,10 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "list.read",
               "users.read",
-              "list.write"
+              "list.write",
+              "tweet.read"
             ]
           },
           {
@@ -9147,8 +9147,8 @@
           {
             "OAuth2UserToken": [
               "list.write",
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -9215,8 +9215,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "list.read",
               "users.read",
+              "list.read",
               "tweet.read"
             ]
           },
@@ -9381,9 +9381,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "list.read",
               "tweet.read",
-              "users.read",
-              "list.read"
+              "users.read"
             ]
           },
           {
@@ -9474,8 +9474,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
+              "users.read",
               "list.read"
             ]
           },
@@ -9548,8 +9548,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "list.write",
-              "users.read"
+              "users.read",
+              "list.write"
             ]
           },
           {
@@ -9623,9 +9623,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
-              "list.write"
+              "list.write",
+              "tweet.read"
             ]
           },
           {
@@ -9723,9 +9723,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "tweet.read",
-              "list.read",
-              "users.read"
+              "list.read"
             ]
           },
           {
@@ -10262,7 +10262,7 @@
             "description": "The media key of the library item to remove.",
             "required": true,
             "schema": {
-              "pattern": "^[0-9]\u002B_[0-9]\u002B$",
+              "pattern": "^([0-9]\u002B)_([0-9]\u002B)$",
               "type": "string"
             }
           }
@@ -10329,7 +10329,7 @@
             "description": "The media key of the library item to update.",
             "required": true,
             "schema": {
-              "pattern": "^[0-9]\u002B_[0-9]\u002B$",
+              "pattern": "^([0-9]\u002B)_([0-9]\u002B)$",
               "type": "string"
             }
           }
@@ -11030,8 +11030,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -11609,8 +11609,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
+              "tweet.read",
               "tweet.write"
             ]
           },
@@ -11738,8 +11738,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.write",
+              "users.read",
               "tweet.read"
             ]
           },
@@ -12141,8 +12141,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -12296,9 +12296,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "space.read",
               "tweet.read",
-              "users.read"
+              "users.read",
+              "space.read"
             ]
           },
           {
@@ -12390,9 +12390,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "space.read",
-              "tweet.read",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -12651,9 +12651,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "tweet.read",
-              "space.read",
-              "users.read"
+              "space.read"
             ]
           },
           {
@@ -12857,8 +12857,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -12927,9 +12927,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "tweet.read",
-              "tweet.write",
-              "users.read"
+              "tweet.write"
             ]
           },
           {
@@ -14731,8 +14731,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -15540,8 +15540,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -15633,8 +15633,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "like.read",
+              "tweet.read",
               "users.read"
             ]
           },
@@ -15746,8 +15746,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -15941,8 +15941,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -16019,8 +16019,8 @@
           {
             "OAuth2UserToken": [
               "tweet.moderate.write",
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -16198,8 +16198,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -16346,8 +16346,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -16573,9 +16573,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "follows.read",
-              "users.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -16653,9 +16653,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "follows.read",
+              "tweet.read",
               "users.read",
-              "tweet.read"
+              "follows.read"
             ]
           },
           {
@@ -16958,8 +16958,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -17031,8 +17031,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -17214,8 +17214,8 @@
           {
             "OAuth2UserToken": [
               "block.read",
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -17384,8 +17384,8 @@
           {
             "OAuth2UserToken": [
               "bookmark.read",
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -17454,9 +17454,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "bookmark.write",
               "tweet.read",
-              "bookmark.write"
+              "users.read"
             ]
           }
         ]
@@ -17780,8 +17780,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
+              "tweet.read",
               "bookmark.write"
             ]
           }
@@ -17915,8 +17915,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -17985,8 +17985,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -18193,8 +18193,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
+              "users.read",
               "dm.write"
             ]
           },
@@ -18255,8 +18255,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "dm.write",
+              "tweet.read",
               "users.read"
             ]
           },
@@ -18494,9 +18494,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "list.write",
+              "tweet.read",
               "users.read",
-              "tweet.read"
+              "list.write"
             ]
           },
           {
@@ -18585,8 +18585,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "follows.read",
+              "tweet.read",
               "users.read"
             ]
           },
@@ -18679,8 +18679,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "follows.read",
+              "tweet.read",
               "users.read"
             ]
           },
@@ -18752,9 +18752,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "follows.write",
               "users.read",
-              "tweet.read"
+              "tweet.read",
+              "follows.write"
             ]
           },
           {
@@ -18851,9 +18851,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "like.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -18996,9 +18996,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "like.write",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -19085,9 +19085,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "tweet.read",
-              "list.read",
-              "users.read"
+              "list.read"
             ]
           },
           {
@@ -19221,8 +19221,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -19312,9 +19312,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
-              "mute.read"
+              "mute.read",
+              "tweet.read"
             ]
           },
           {
@@ -19383,8 +19383,8 @@
           {
             "OAuth2UserToken": [
               "mute.write",
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -19546,9 +19546,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "list.read",
+              "tweet.read",
               "users.read",
-              "tweet.read"
+              "list.read"
             ]
           },
           {
@@ -19619,9 +19619,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
-              "list.write"
+              "list.write",
+              "tweet.read"
             ]
           },
           {
@@ -19695,9 +19695,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "list.write",
               "tweet.read",
-              "users.read"
+              "users.read",
+              "list.write"
             ]
           },
           {
@@ -19764,8 +19764,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.read",
               "tweet.read",
+              "dm.read",
               "users.read"
             ]
           },
@@ -19912,8 +19912,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
+              "tweet.read",
               "tweet.write"
             ]
           },
@@ -20331,8 +20331,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -20475,8 +20475,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -20620,8 +20620,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -20698,9 +20698,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "block.write",
               "users.read",
-              "block.write"
+              "tweet.read"
             ]
           },
           {
@@ -20774,9 +20774,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "tweet.read",
               "follows.write",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -20850,9 +20850,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "users.read",
               "mute.write",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -22027,7 +22027,7 @@
             "description": "Label of the item in the library."
           },
           "media_key": {
-            "pattern": "^[0-9]\u002B_[0-9]\u002B$",
+            "pattern": "^([0-9]\u002B)_([0-9]\u002B)$",
             "type": "string",
             "description": "The media key of the uploaded image, GIF or video to add."
           },
@@ -23317,6 +23317,7 @@
             "type": "string"
           },
           "id": {
+            "pattern": "^([0-9]{1,19}|[0-9]{1,19}-[0-9]{1,19}|g[0-9]{1,19})$",
             "type": "string"
           },
           "invite": {
@@ -23451,6 +23452,7 @@
         "type": "object",
         "properties": {
           "conversation_id": {
+            "pattern": "^([0-9]{1,19}|[0-9]{1,19}-[0-9]{1,19}|g[0-9]{1,19})$",
             "type": "string",
             "description": "Public ID of the conversation this key belongs to (hyphen-joined for 1:1 chats, g-prefixed for groups)."
           },
@@ -23711,6 +23713,7 @@
         "type": "object",
         "properties": {
           "conversation_id": {
+            "pattern": "^([0-9]{1,19}|[0-9]{1,19}-[0-9]{1,19}|g[0-9]{1,19})$",
             "type": "string",
             "description": "The 1:1 conversation ID: both user IDs joined by a hyphen."
           },
@@ -23757,6 +23760,7 @@
         "type": "object",
         "properties": {
           "conversation_id": {
+            "pattern": "^([0-9]{1,19}|[0-9]{1,19}-[0-9]{1,19}|g[0-9]{1,19})$",
             "type": "string",
             "description": "The 1:1 conversation ID: both user IDs joined by a hyphen."
           },
@@ -26298,6 +26302,11 @@
             "type": "boolean",
             "description": "Lock the broadcast."
           },
+          "live_category_id": {
+            "maxLength": 64,
+            "type": "string",
+            "description": "The live category the host picked, e.g. \u0060gaming\u0060. Ids come from GET /2/broadcasts/categories; an unknown id is a 400."
+          },
           "locale": {
             "type": "string",
             "description": "Locale."
@@ -26373,6 +26382,10 @@
           "description": {
             "type": "string",
             "description": "Optional description."
+          },
+          "live_category_id": {
+            "type": "string",
+            "description": "Id of the live category the host picked, as listed by GET /2/broadcasts/categories, when the broadcast has one."
           },
           "locale": {
             "type": "string",
@@ -30891,6 +30904,10 @@
             "type": "string",
             "description": "Optional description."
           },
+          "live_category_id": {
+            "type": "string",
+            "description": "Id of the live category the host picked, as listed by GET /2/broadcasts/categories, when the broadcast has one."
+          },
           "locale": {
             "type": "string",
             "description": "Optional locale."
@@ -32196,6 +32213,10 @@
             "type": "string",
             "description": "Optional description."
           },
+          "live_category_id": {
+            "type": "string",
+            "description": "Id of the live category the host picked, as listed by GET /2/broadcasts/categories, when the broadcast has one."
+          },
           "locale": {
             "type": "string",
             "description": "Optional locale."
@@ -32732,6 +32753,10 @@
           "description": {
             "type": "string",
             "description": "Optional description."
+          },
+          "live_category_id": {
+            "type": "string",
+            "description": "Id of the live category the host picked, as listed by GET /2/broadcasts/categories, when the broadcast has one."
           },
           "locale": {
             "type": "string",
@@ -33323,6 +33348,7 @@
             "type": "integer"
           },
           "media_key": {
+            "pattern": "^([0-9]\u002B)_([0-9]\u002B)$",
             "type": "string"
           },
           "non_public_metrics": {
@@ -33371,6 +33397,7 @@
             "type": "integer"
           },
           "media_key": {
+            "pattern": "^([0-9]\u002B)_([0-9]\u002B)$",
             "type": "string"
           },
           "play_from_tap": {
@@ -39882,6 +39909,11 @@
             "type": "boolean",
             "description": "Lock the broadcast."
           },
+          "live_category_id": {
+            "maxLength": 64,
+            "type": "string",
+            "description": "New live category, e.g. \u0060gaming\u0060. Ids come from GET /2/broadcasts/categories; an unknown id is a 400. An empty string removes the broadcast\u0027s category."
+          },
           "locale": {
             "type": "string",
             "description": "Locale."
@@ -39957,6 +39989,10 @@
           "description": {
             "type": "string",
             "description": "Optional description."
+          },
+          "live_category_id": {
+            "type": "string",
+            "description": "Id of the live category the host picked, as listed by GET /2/broadcasts/categories, when the broadcast has one."
           },
           "locale": {
             "type": "string",
@@ -44591,6 +44627,7 @@
           "broadcast.end",
           "broadcast.chat",
           "broadcast.chat.remove",
+          "broadcast.edit",
           "chat.received",
           "chat.sent",
           "chat.conversation.join",
@@ -44706,6 +44743,10 @@
             {
               "value": "broadcast.chat.remove",
               "name": "BroadcastChatRemove"
+            },
+            {
+              "value": "broadcast.edit",
+              "name": "BroadcastEdit"
             },
             {
               "value": "chat.received",

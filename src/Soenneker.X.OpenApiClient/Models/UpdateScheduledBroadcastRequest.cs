@@ -25,6 +25,8 @@ namespace Soenneker.X.OpenApiClient.Models
             else if (parseNode.GetChildNode("description") is { } nullNodeDescription && nullNodeDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Description = null;
             if (parseNode.GetChildNode("is_locked") is null) { _explicitNullValueIsLocked = default!; _explicitNullProperties?.Remove("is_locked"); }
             else if (parseNode.GetChildNode("is_locked") is { } nullNodeIsLocked && nullNodeIsLocked.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsLocked = null;
+            if (parseNode.GetChildNode("live_category_id") is null) { _explicitNullValueLiveCategoryId = default!; _explicitNullProperties?.Remove("live_category_id"); }
+            else if (parseNode.GetChildNode("live_category_id") is { } nullNodeLiveCategoryId && nullNodeLiveCategoryId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LiveCategoryId = null;
             if (parseNode.GetChildNode("locale") is null) { _explicitNullValueLocale = default!; _explicitNullProperties?.Remove("locale"); }
             else if (parseNode.GetChildNode("locale") is { } nullNodeLocale && nullNodeLocale.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Locale = null;
             if (parseNode.GetChildNode("manual_publish") is null) { _explicitNullValueManualPublish = default!; _explicitNullProperties?.Remove("manual_publish"); }
@@ -71,6 +73,16 @@ namespace Soenneker.X.OpenApiClient.Models
         /// <summary>Lock the broadcast.</summary>
         public bool? IsLocked { get => _explicitNullValueIsLocked; set { _explicitNullValueIsLocked = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_locked"); else _explicitNullProperties?.Remove("is_locked"); } }
         private bool? _explicitNullValueIsLocked = default!;
+        /// <summary>New live category, e.g. `gaming`. Ids come from GET /2/broadcasts/categories; an unknown id is a 400. An empty string removes the broadcast&apos;s category.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LiveCategoryId { get => _explicitNullValueLiveCategoryId; set { _explicitNullValueLiveCategoryId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("live_category_id"); else _explicitNullProperties?.Remove("live_category_id"); } }
+        private string? _explicitNullValueLiveCategoryId = default!;
+#nullable restore
+#else
+        public string LiveCategoryId { get => _explicitNullValueLiveCategoryId; set { _explicitNullValueLiveCategoryId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("live_category_id"); else _explicitNullProperties?.Remove("live_category_id"); } }
+        private string _explicitNullValueLiveCategoryId = default!;
+#endif
         /// <summary>Locale.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -163,12 +175,13 @@ namespace Soenneker.X.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "available_for_replay", n => { AvailableForReplay = n.GetBoolValue(); } },
                 { "chat_option", n => { ChatOption = n.GetStringValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "is_locked", n => { IsLocked = n.GetBoolValue(); } },
+                { "live_category_id", n => { LiveCategoryId = n.GetStringValue(); } },
                 { "locale", n => { Locale = n.GetStringValue(); } },
                 { "manual_publish", n => { ManualPublish = n.GetBoolValue(); } },
                 { "roll_forward", n => { RollForward = n.GetBoolValue(); } },
@@ -191,6 +204,7 @@ namespace Soenneker.X.OpenApiClient.Models
             writer.WriteStringValue("chat_option", ChatOption);
             writer.WriteStringValue("description", Description);
             writer.WriteBoolValue("is_locked", IsLocked);
+            writer.WriteStringValue("live_category_id", LiveCategoryId);
             writer.WriteStringValue("locale", Locale);
             writer.WriteBoolValue("manual_publish", ManualPublish);
             writer.WriteBoolValue("roll_forward", RollForward);
