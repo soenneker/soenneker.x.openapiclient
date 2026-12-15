@@ -21,7 +21,7 @@ namespace Soenneker.X.OpenApiClient.Models
             else if (parseNode.GetChildNode("left") is { } nullNodeLeft && nullNodeLeft.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Left = null;
         }
 
-        /// <summary>Whether the user left the call.</summary>
+        /// <summary>Whether the participant left the call.</summary>
         public bool? Left { get => _explicitNullValueLeft; set { _explicitNullValueLeft = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("left"); else _explicitNullProperties?.Remove("left"); } }
         private bool? _explicitNullValueLeft = default!;
         /// <summary>

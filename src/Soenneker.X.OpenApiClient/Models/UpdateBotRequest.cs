@@ -38,7 +38,7 @@ namespace Soenneker.X.OpenApiClient.Models
         /// <summary>Who may send the bot Direct Messages: everyone, or premium for verified senders only. Premium isn&apos;t meant for org-only bots, since everyone in an org-only bot&apos;s developer account should be able to message it, verified or not; requesting premium for one may be refused with a 400. The no_one value is deprecated and kept only so bots that already use it can keep it; choosing it for any other bot may be refused with a 400.</summary>
         public global::Soenneker.X.OpenApiClient.Models.UpdateBotRequestDmPermission? DmPermission { get => _explicitNullValueDmPermission; set { _explicitNullValueDmPermission = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dm_permission"); else _explicitNullProperties?.Remove("dm_permission"); } }
         private global::Soenneker.X.OpenApiClient.Models.UpdateBotRequestDmPermission? _explicitNullValueDmPermission = default!;
-        /// <summary>New handle (X screen name): 5-15 characters, letters, numbers, or underscores.</summary>
+        /// <summary>New handle (X screen name): 5-20 characters, letters, numbers, or underscores.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Handle { get => _explicitNullValueHandle; set { _explicitNullValueHandle = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("handle"); else _explicitNullProperties?.Remove("handle"); } }
