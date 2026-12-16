@@ -21,6 +21,8 @@ namespace Soenneker.X.OpenApiClient.Models
             else if (parseNode.GetChildNode("audio") is { } nullNodeAudio && nullNodeAudio.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Audio = null;
             if (parseNode.GetChildNode("type") is null) { _explicitNullValueType = default!; _explicitNullProperties?.Remove("type"); }
             else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
+            if (parseNode.GetChildNode("video") is null) { _explicitNullValueVideo = default!; _explicitNullProperties?.Remove("video"); }
+            else if (parseNode.GetChildNode("video") is { } nullNodeVideo && nullNodeVideo.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Video = null;
         }
 
         /// <summary>The audio property</summary>
@@ -36,6 +38,16 @@ namespace Soenneker.X.OpenApiClient.Models
         /// <summary>websocket (default): your agent over the media WebSocket.</summary>
         public global::Soenneker.X.OpenApiClient.Models.WebsocketType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private global::Soenneker.X.OpenApiClient.Models.WebsocketType? _explicitNullValueType = default!;
+        /// <summary>The video property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.X.OpenApiClient.Models.JoinCallMediaVideo? Video { get => _explicitNullValueVideo; set { _explicitNullValueVideo = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("video"); else _explicitNullProperties?.Remove("video"); } }
+        private global::Soenneker.X.OpenApiClient.Models.JoinCallMediaVideo? _explicitNullValueVideo = default!;
+#nullable restore
+#else
+        public global::Soenneker.X.OpenApiClient.Models.JoinCallMediaVideo Video { get => _explicitNullValueVideo; set { _explicitNullValueVideo = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("video"); else _explicitNullProperties?.Remove("video"); } }
+        private global::Soenneker.X.OpenApiClient.Models.JoinCallMediaVideo _explicitNullValueVideo = default!;
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -56,6 +68,7 @@ namespace Soenneker.X.OpenApiClient.Models
             {
                 { "audio", n => { Audio = n.GetObjectValue<global::Soenneker.X.OpenApiClient.Models.JoinCallMediaAudio>(global::Soenneker.X.OpenApiClient.Models.JoinCallMediaAudio.CreateFromDiscriminatorValue); } },
                 { "type", n => { Type = n.GetEnumValue<global::Soenneker.X.OpenApiClient.Models.WebsocketType>(); } },
+                { "video", n => { Video = n.GetObjectValue<global::Soenneker.X.OpenApiClient.Models.JoinCallMediaVideo>(global::Soenneker.X.OpenApiClient.Models.JoinCallMediaVideo.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -66,7 +79,8 @@ namespace Soenneker.X.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.X.OpenApiClient.Models.JoinCallMediaAudio>("audio", Audio);
-            writer.WriteEnumValue<global::Soenneker.X.OpenApiClient.Models.WebsocketType>("type", Type);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteEnumValue<global::Soenneker.X.OpenApiClient.Models.WebsocketType>("type", Type);
+            writer.WriteObjectValue<global::Soenneker.X.OpenApiClient.Models.JoinCallMediaVideo>("video", Video);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }
