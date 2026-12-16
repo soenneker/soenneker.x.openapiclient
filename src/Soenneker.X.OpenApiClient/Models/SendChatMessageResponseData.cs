@@ -19,6 +19,8 @@ namespace Soenneker.X.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("encoded_message_event") is null) { _explicitNullValueEncodedMessageEvent = default!; _explicitNullProperties?.Remove("encoded_message_event"); }
             else if (parseNode.GetChildNode("encoded_message_event") is { } nullNodeEncodedMessageEvent && nullNodeEncodedMessageEvent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EncodedMessageEvent = null;
+            if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
+            else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("is_message_request") is null) { _explicitNullValueIsMessageRequest = default!; _explicitNullProperties?.Remove("is_message_request"); }
             else if (parseNode.GetChildNode("is_message_request") is { } nullNodeIsMessageRequest && nullNodeIsMessageRequest.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsMessageRequest = null;
         }
@@ -34,6 +36,16 @@ namespace Soenneker.X.OpenApiClient.Models
 #else
         public string EncodedMessageEvent { get => _explicitNullValueEncodedMessageEvent; set { _explicitNullValueEncodedMessageEvent = value; AdditionalData?.Remove("encoded_message_event"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("encoded_message_event"); else _explicitNullProperties?.Remove("encoded_message_event"); } }
         private string _explicitNullValueEncodedMessageEvent = default!;
+#endif
+        /// <summary>Unique identifier (sequence ID) of the created message event.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
+        private string? _explicitNullValueId = default!;
+#nullable restore
+#else
+        public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
+        private string _explicitNullValueId = default!;
 #endif
         /// <summary>Whether the message was delivered as a message request rather than directly to the recipient&apos;s inbox.</summary>
         public bool? IsMessageRequest { get => _explicitNullValueIsMessageRequest; set { _explicitNullValueIsMessageRequest = value; AdditionalData?.Remove("is_message_request"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_message_request"); else _explicitNullProperties?.Remove("is_message_request"); } }
@@ -64,6 +76,7 @@ namespace Soenneker.X.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "encoded_message_event", n => { EncodedMessageEvent = n.GetStringValue(); } },
+                { "id", n => { Id = n.GetStringValue(); } },
                 { "is_message_request", n => { IsMessageRequest = n.GetBoolValue(); } },
             };
         }
@@ -75,6 +88,7 @@ namespace Soenneker.X.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("encoded_message_event", EncodedMessageEvent);
+            writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("is_message_request", IsMessageRequest);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

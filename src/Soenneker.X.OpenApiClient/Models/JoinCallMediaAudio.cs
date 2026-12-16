@@ -21,6 +21,8 @@ namespace Soenneker.X.OpenApiClient.Models
             else if (parseNode.GetChildNode("encoding") is { } nullNodeEncoding && nullNodeEncoding.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Encoding = null;
             if (parseNode.GetChildNode("sample_rate") is null) { _explicitNullValueSampleRate = default!; _explicitNullProperties?.Remove("sample_rate"); }
             else if (parseNode.GetChildNode("sample_rate") is { } nullNodeSampleRate && nullNodeSampleRate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SampleRate = null;
+            if (parseNode.GetChildNode("streams") is null) { _explicitNullValueStreams = default!; _explicitNullProperties?.Remove("streams"); }
+            else if (parseNode.GetChildNode("streams") is { } nullNodeStreams && nullNodeStreams.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Streams = null;
         }
 
         /// <summary>Audio encoding on the media WebSocket (PCM16 little-endian mono).</summary>
@@ -29,6 +31,9 @@ namespace Soenneker.X.OpenApiClient.Models
         /// <summary>8000, 16000, 24000 (default) or 48000.</summary>
         public int? SampleRate { get => _explicitNullValueSampleRate; set { _explicitNullValueSampleRate = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sample_rate"); else _explicitNullProperties?.Remove("sample_rate"); } }
         private int? _explicitNullValueSampleRate = default!;
+        /// <summary>Downlink audio streams on the media WebSocket: mixed (default: one bare binary PCM16 mix of everyone else), per_speaker (each active speaker as an audio.frame event followed by a binary PCM16 frame), or both.</summary>
+        public global::Soenneker.X.OpenApiClient.Models.JoinCallMediaAudioStreams? Streams { get => _explicitNullValueStreams; set { _explicitNullValueStreams = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("streams"); else _explicitNullProperties?.Remove("streams"); } }
+        private global::Soenneker.X.OpenApiClient.Models.JoinCallMediaAudioStreams? _explicitNullValueStreams = default!;
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -49,6 +54,7 @@ namespace Soenneker.X.OpenApiClient.Models
             {
                 { "encoding", n => { Encoding = n.GetEnumValue<global::Soenneker.X.OpenApiClient.Models.Pcm16Encoding>(); } },
                 { "sample_rate", n => { SampleRate = n.GetIntValue(); } },
+                { "streams", n => { Streams = n.GetEnumValue<global::Soenneker.X.OpenApiClient.Models.JoinCallMediaAudioStreams>(); } },
             };
         }
         /// <summary>
@@ -59,7 +65,8 @@ namespace Soenneker.X.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.X.OpenApiClient.Models.Pcm16Encoding>("encoding", Encoding);
-            writer.WriteIntValue("sample_rate", SampleRate);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteIntValue("sample_rate", SampleRate);
+            writer.WriteEnumValue<global::Soenneker.X.OpenApiClient.Models.JoinCallMediaAudioStreams>("streams", Streams);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

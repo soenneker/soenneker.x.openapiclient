@@ -19,6 +19,8 @@ namespace Soenneker.X.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("audio") is null) { _explicitNullValueAudio = default!; _explicitNullProperties?.Remove("audio"); }
             else if (parseNode.GetChildNode("audio") is { } nullNodeAudio && nullNodeAudio.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Audio = null;
+            if (parseNode.GetChildNode("screen_share") is null) { _explicitNullValueScreenShare = default!; _explicitNullProperties?.Remove("screen_share"); }
+            else if (parseNode.GetChildNode("screen_share") is { } nullNodeScreenShare && nullNodeScreenShare.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ScreenShare = null;
             if (parseNode.GetChildNode("type") is null) { _explicitNullValueType = default!; _explicitNullProperties?.Remove("type"); }
             else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
             if (parseNode.GetChildNode("video") is null) { _explicitNullValueVideo = default!; _explicitNullProperties?.Remove("video"); }
@@ -34,6 +36,16 @@ namespace Soenneker.X.OpenApiClient.Models
 #else
         public global::Soenneker.X.OpenApiClient.Models.JoinCallMediaAudio Audio { get => _explicitNullValueAudio; set { _explicitNullValueAudio = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("audio"); else _explicitNullProperties?.Remove("audio"); } }
         private global::Soenneker.X.OpenApiClient.Models.JoinCallMediaAudio _explicitNullValueAudio = default!;
+#endif
+        /// <summary>The screen_share property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.X.OpenApiClient.Models.JoinCallMediaScreenShare? ScreenShare { get => _explicitNullValueScreenShare; set { _explicitNullValueScreenShare = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("screen_share"); else _explicitNullProperties?.Remove("screen_share"); } }
+        private global::Soenneker.X.OpenApiClient.Models.JoinCallMediaScreenShare? _explicitNullValueScreenShare = default!;
+#nullable restore
+#else
+        public global::Soenneker.X.OpenApiClient.Models.JoinCallMediaScreenShare ScreenShare { get => _explicitNullValueScreenShare; set { _explicitNullValueScreenShare = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("screen_share"); else _explicitNullProperties?.Remove("screen_share"); } }
+        private global::Soenneker.X.OpenApiClient.Models.JoinCallMediaScreenShare _explicitNullValueScreenShare = default!;
 #endif
         /// <summary>websocket (default): your agent over the media WebSocket.</summary>
         public global::Soenneker.X.OpenApiClient.Models.WebsocketType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
@@ -64,9 +76,10 @@ namespace Soenneker.X.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "audio", n => { Audio = n.GetObjectValue<global::Soenneker.X.OpenApiClient.Models.JoinCallMediaAudio>(global::Soenneker.X.OpenApiClient.Models.JoinCallMediaAudio.CreateFromDiscriminatorValue); } },
+                { "screen_share", n => { ScreenShare = n.GetObjectValue<global::Soenneker.X.OpenApiClient.Models.JoinCallMediaScreenShare>(global::Soenneker.X.OpenApiClient.Models.JoinCallMediaScreenShare.CreateFromDiscriminatorValue); } },
                 { "type", n => { Type = n.GetEnumValue<global::Soenneker.X.OpenApiClient.Models.WebsocketType>(); } },
                 { "video", n => { Video = n.GetObjectValue<global::Soenneker.X.OpenApiClient.Models.JoinCallMediaVideo>(global::Soenneker.X.OpenApiClient.Models.JoinCallMediaVideo.CreateFromDiscriminatorValue); } },
             };
@@ -79,6 +92,7 @@ namespace Soenneker.X.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.X.OpenApiClient.Models.JoinCallMediaAudio>("audio", Audio);
+            writer.WriteObjectValue<global::Soenneker.X.OpenApiClient.Models.JoinCallMediaScreenShare>("screen_share", ScreenShare);
             writer.WriteEnumValue<global::Soenneker.X.OpenApiClient.Models.WebsocketType>("type", Type);
             writer.WriteObjectValue<global::Soenneker.X.OpenApiClient.Models.JoinCallMediaVideo>("video", Video);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
