@@ -21,7 +21,7 @@ namespace Soenneker.X.OpenApiClient.Models
             else if (parseNode.GetChildNode("encoding") is { } nullNodeEncoding && nullNodeEncoding.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Encoding = null;
         }
 
-        /// <summary>Screen share video encoding: H.264 Annex B access units (both directions).</summary>
+        /// <summary>Remote participant camera video encoding: H.264 Annex B access units (downlink).</summary>
         public global::Soenneker.X.OpenApiClient.Models.H264Encoding? Encoding { get => _explicitNullValueEncoding; set { _explicitNullValueEncoding = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("encoding"); else _explicitNullProperties?.Remove("encoding"); } }
         private global::Soenneker.X.OpenApiClient.Models.H264Encoding? _explicitNullValueEncoding = default!;
         /// <summary>

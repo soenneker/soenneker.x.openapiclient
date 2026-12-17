@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.X.OpenApiClient.Models
 {
-    /// <summary>Screen share video encoding: H.264 Annex B access units (both directions).</summary>
+    /// <summary>Remote participant camera video encoding: H.264 Annex B access units (downlink).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum H264Encoding
     {
