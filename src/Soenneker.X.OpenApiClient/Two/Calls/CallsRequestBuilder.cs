@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.X.OpenApiClient.Models;
+using Soenneker.X.OpenApiClient.Two.Calls.Calendar;
 using Soenneker.X.OpenApiClient.Two.Calls.Item;
 using Soenneker.X.OpenApiClient.Two.Calls.Scheduled;
 using System.Collections.Generic;
@@ -19,6 +20,11 @@ namespace Soenneker.X.OpenApiClient.Two.Calls
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CallsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The calendar property</summary>
+        public global::Soenneker.X.OpenApiClient.Two.Calls.Calendar.CalendarRequestBuilder Calendar
+        {
+            get => new global::Soenneker.X.OpenApiClient.Two.Calls.Calendar.CalendarRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The scheduled property</summary>
         public global::Soenneker.X.OpenApiClient.Two.Calls.Scheduled.ScheduledRequestBuilder Scheduled
         {

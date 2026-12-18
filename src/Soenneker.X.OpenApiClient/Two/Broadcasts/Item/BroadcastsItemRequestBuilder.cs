@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.X.OpenApiClient.Models;
 using Soenneker.X.OpenApiClient.Two.Broadcasts.Item.Chat;
+using Soenneker.X.OpenApiClient.Two.Broadcasts.Item.Cohosts;
 using Soenneker.X.OpenApiClient.Two.Broadcasts.Item.State;
 using System.Collections.Generic;
 using System.IO;
@@ -23,6 +24,11 @@ namespace Soenneker.X.OpenApiClient.Two.Broadcasts.Item
         public global::Soenneker.X.OpenApiClient.Two.Broadcasts.Item.Chat.ChatRequestBuilder Chat
         {
             get => new global::Soenneker.X.OpenApiClient.Two.Broadcasts.Item.Chat.ChatRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The cohosts property</summary>
+        public global::Soenneker.X.OpenApiClient.Two.Broadcasts.Item.Cohosts.CohostsRequestBuilder Cohosts
+        {
+            get => new global::Soenneker.X.OpenApiClient.Two.Broadcasts.Item.Cohosts.CohostsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The state property</summary>
         public global::Soenneker.X.OpenApiClient.Two.Broadcasts.Item.State.StateRequestBuilder State
