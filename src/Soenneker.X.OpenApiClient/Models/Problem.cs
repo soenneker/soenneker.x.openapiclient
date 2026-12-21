@@ -56,6 +56,7 @@ namespace Soenneker.X.OpenApiClient.Models
                 "https://api.twitter.com/2/problems/invalid-rules" => new global::Soenneker.X.OpenApiClient.Models.ProblemInvalidRuleProblem(),
                 "https://api.x.com/2/problems/chat-permissions-unavailable" => new global::Soenneker.X.OpenApiClient.Models.ProblemChatPermissionsUnavailableProblem(),
                 "https://api.x.com/2/problems/client-forbidden" => new global::Soenneker.X.OpenApiClient.Models.ProblemClientForbiddenProblem(),
+                "https://api.x.com/2/problems/connected-app-keys-required" => new global::Soenneker.X.OpenApiClient.Models.ProblemConnectedAppKeysRequiredProblem(),
                 "https://api.x.com/2/problems/conversation-key-out-of-date" => new global::Soenneker.X.OpenApiClient.Models.ProblemConversationKeyOutOfDateProblem(),
                 "https://api.x.com/2/problems/credits-depleted" => new global::Soenneker.X.OpenApiClient.Models.ProblemCreditsDepletedProblem(),
                 "https://api.x.com/2/problems/disallowed-resource" => new global::Soenneker.X.OpenApiClient.Models.ProblemDisallowedResourceProblem(),

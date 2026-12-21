@@ -285,10 +285,10 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "dm.write",
               "users.read",
-              "dm.read"
+              "dm.read",
+              "tweet.read"
             ]
           },
           {
@@ -377,10 +377,10 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
-              "users.read",
+              "dm.read",
               "tweet.read",
-              "dm.read"
+              "users.read",
+              "dm.write"
             ]
           },
           {
@@ -2055,9 +2055,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "broadcast.read",
-              "users.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -2131,8 +2131,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -2210,8 +2210,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -2380,8 +2380,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -2670,8 +2670,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -2995,8 +2995,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -3604,8 +3604,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -3857,8 +3857,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -5298,8 +5298,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "dm.read"
+              "dm.read",
+              "users.read"
             ]
           },
           {
@@ -5397,9 +5397,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
+              "users.read",
               "tweet.read",
-              "users.read"
+              "dm.write"
             ]
           },
           {
@@ -5559,9 +5559,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "tweet.read",
               "dm.write",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -5648,9 +5648,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "dm.read",
-              "users.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -5739,9 +5739,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "dm.write",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -5839,8 +5839,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
+              "users.read",
               "dm.read"
             ]
           },
@@ -5930,9 +5930,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
-              "dm.write"
+              "dm.write",
+              "tweet.read"
             ]
           },
           {
@@ -6033,9 +6033,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "dm.write",
               "tweet.read",
-              "dm.write"
+              "users.read"
             ]
           },
           {
@@ -6136,8 +6136,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "dm.write",
+              "users.read",
               "tweet.read"
             ]
           },
@@ -6229,9 +6229,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "tweet.read",
               "dm.write",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -6323,8 +6323,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "users.read",
-              "dm.write"
+              "dm.write",
+              "users.read"
             ]
           },
           {
@@ -6415,9 +6415,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "users.read",
               "dm.write",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -6509,8 +6509,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "tweet.read",
-              "dm.write"
+              "dm.write",
+              "tweet.read"
             ]
           },
           {
@@ -6599,9 +6599,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "dm.write",
-              "users.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -6693,8 +6693,8 @@
           {
             "OAuth2UserToken": [
               "dm.write",
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -6797,9 +6797,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "dm.read",
               "users.read",
-              "tweet.read",
-              "dm.read"
+              "tweet.read"
             ]
           },
           {
@@ -6890,9 +6890,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "dm.write",
-              "tweet.read",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -6983,9 +6983,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "dm.write",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -7079,8 +7079,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "dm.read",
+              "tweet.read",
               "users.read"
             ]
           },
@@ -7172,9 +7172,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "dm.write",
               "tweet.read",
-              "users.read",
-              "dm.write"
+              "users.read"
             ]
           },
           {
@@ -7265,8 +7265,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "dm.write",
+              "tweet.read",
               "users.read"
             ]
           },
@@ -7379,7 +7379,7 @@
           "Chat"
         ],
         "summary": "Add Conversation Keys",
-        "description": "Adds (initializes or rotates) the encryption keys for a Chat conversation. Call this before sending messages in a new 1:1 conversation, and again with a newer key version to rotate the conversation key. For 1:1 conversations, provide the recipient\u0027s user ID as the conversation id; the server constructs the canonical conversation ID from the authenticated user and recipient. The request body must contain the conversation key version and participant keys (the conversation key encrypted for each participant using their public key). For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted.",
+        "description": "Adds (initializes or rotates) the encryption keys for a Chat conversation. Call this before sending messages in a new 1:1 conversation, and again with a newer key version to rotate the conversation key. For 1:1 conversations, provide the recipient\u0027s user ID as the conversation id; the server constructs the canonical conversation ID from the authenticated user and recipient. The request body must contain the conversation key version and participant keys (the conversation key encrypted for each participant using their public key). For 1:1 non-self conversations, a connected app signing on behalf of the user supplies action_signatures[].message_event_signature.third_party_app_signature with all top-level signature fields omitted. In a 1:1 conversation where a participant has authorized a connected app, connected_app_conversation_keys must carry a copy of the conversation key for that app: read both participants\u0027 connected_apps with Get Public Keys for Multiple Users and add one item per app owner. Without a copy, nothing is changed and the request returns HTTP 400 https://api.x.com/2/problems/connected-app-keys-required.",
         "externalDocs": {
           "url": "https://developer.x.com/"
         },
@@ -7546,8 +7546,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
+              "users.read",
               "dm.write"
             ]
           },
@@ -7638,9 +7638,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "dm.write",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -7731,8 +7731,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
+              "tweet.read",
               "dm.write"
             ]
           },
@@ -7936,9 +7936,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "dm.write",
               "users.read",
-              "dm.write"
+              "tweet.read"
             ]
           },
           {
@@ -8121,9 +8121,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "dm.write",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -8216,9 +8216,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "dm.read",
               "tweet.read",
-              "users.read",
-              "dm.read"
+              "users.read"
             ]
           },
           {
@@ -8308,9 +8308,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "dm.write",
               "tweet.read",
-              "users.read",
-              "dm.write"
+              "users.read"
             ]
           },
           {
@@ -8401,9 +8401,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "dm.write",
               "tweet.read",
-              "users.read",
-              "dm.write"
+              "users.read"
             ]
           },
           {
@@ -8577,8 +8577,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "dm.write",
-              "users.read"
+              "users.read",
+              "dm.write"
             ]
           },
           {
@@ -8669,9 +8669,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
               "users.read",
-              "tweet.read"
+              "tweet.read",
+              "dm.write"
             ]
           },
           {
@@ -8751,9 +8751,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "dm.write",
               "tweet.read",
-              "users.read",
-              "dm.write"
+              "users.read"
             ]
           },
           {
@@ -9205,9 +9205,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "tweet.read",
               "dm.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -9291,9 +9291,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
-              "dm.read"
+              "dm.read",
+              "users.read"
             ]
           },
           {
@@ -9374,8 +9374,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
+              "users.read",
               "dm.write"
             ]
           },
@@ -9529,9 +9529,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "dm.write",
               "users.read",
-              "tweet.read",
-              "dm.write"
+              "tweet.read"
             ]
           },
           {
@@ -9639,8 +9639,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -9721,9 +9721,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "list.read",
-              "tweet.read",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -10628,8 +10628,8 @@
           {
             "OAuth2UserToken": [
               "dm.write",
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -10849,8 +10849,8 @@
           {
             "OAuth2UserToken": [
               "dm.read",
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -11195,9 +11195,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "dm.read",
               "users.read",
-              "dm.read"
+              "tweet.read"
             ]
           },
           {
@@ -12042,10 +12042,10 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "list.read",
-              "tweet.read",
-              "list.write"
+              "list.write",
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -12128,8 +12128,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "tweet.read",
-              "list.write"
+              "list.write",
+              "tweet.read"
             ]
           },
           {
@@ -12216,8 +12216,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "list.read",
-              "users.read"
+              "users.read",
+              "list.read"
             ]
           },
           {
@@ -12311,8 +12311,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "list.write",
-              "tweet.read"
+              "tweet.read",
+              "list.write"
             ]
           },
           {
@@ -12419,8 +12419,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
+              "users.read",
               "list.read"
             ]
           },
@@ -12531,9 +12531,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "list.read",
-              "users.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -12718,8 +12718,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
+              "tweet.read",
               "list.write"
             ]
           },
@@ -12837,9 +12837,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "list.read",
               "users.read",
-              "list.read"
+              "tweet.read"
             ]
           },
           {
@@ -14532,8 +14532,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -15279,9 +15279,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.write",
+              "tweet.read",
               "users.read",
-              "tweet.read"
+              "tweet.write"
             ]
           },
           {
@@ -15374,8 +15374,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.write",
               "tweet.read",
+              "tweet.write",
               "users.read"
             ]
           },
@@ -15454,9 +15454,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
-              "tweet.write"
+              "tweet.write",
+              "users.read"
             ]
           },
           {
@@ -15681,8 +15681,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -15759,8 +15759,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -15920,8 +15920,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -16094,9 +16094,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "space.read",
               "tweet.read",
-              "users.read",
-              "space.read"
+              "users.read"
             ]
           },
           {
@@ -16191,9 +16191,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
-              "space.read"
+              "space.read",
+              "tweet.read"
             ]
           },
           {
@@ -16304,9 +16304,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
-              "space.read"
+              "space.read",
+              "users.read"
             ]
           },
           {
@@ -16395,8 +16395,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "space.read",
+              "users.read",
               "tweet.read"
             ]
           },
@@ -16506,9 +16506,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
-              "space.read"
+              "space.read",
+              "tweet.read"
             ]
           }
         ]
@@ -16622,9 +16622,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "space.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -16885,8 +16885,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -16996,9 +16996,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "tweet.read",
               "tweet.write",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -19216,8 +19216,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -20046,8 +20046,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -20402,8 +20402,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -20523,8 +20523,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -20619,9 +20619,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.moderate.write",
+              "tweet.read",
               "users.read",
-              "tweet.read"
+              "tweet.moderate.write"
             ]
           },
           {
@@ -21326,9 +21326,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
-              "follows.read"
+              "follows.read",
+              "tweet.read"
             ]
           },
           {
@@ -21498,8 +21498,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -21698,8 +21698,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "timeline.read",
-              "tweet.read"
+              "tweet.read",
+              "timeline.read"
             ]
           },
           {
@@ -22008,8 +22008,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -22118,9 +22118,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "block.read",
-              "tweet.read",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -22207,9 +22207,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "users.read",
               "block.write",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -22326,9 +22326,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "bookmark.read",
               "users.read",
-              "tweet.read",
-              "bookmark.read"
+              "tweet.read"
             ]
           },
           {
@@ -22425,8 +22425,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
+              "users.read",
               "bookmark.write"
             ]
           }
@@ -22524,8 +22524,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "bookmark.read"
+              "bookmark.read",
+              "users.read"
             ]
           },
           {
@@ -22632,8 +22632,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "bookmark.write"
+              "bookmark.write",
+              "users.read"
             ]
           }
         ]
@@ -22836,8 +22836,8 @@
           {
             "OAuth2UserToken": [
               "bookmark.write",
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           }
         ]
@@ -23362,9 +23362,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "dm.write",
               "tweet.read",
-              "users.read",
-              "dm.write"
+              "users.read"
             ]
           },
           {
@@ -23444,8 +23444,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "users.read",
-              "dm.write"
+              "dm.write",
+              "users.read"
             ]
           },
           {
@@ -23552,9 +23552,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "list.read",
-              "tweet.read",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -23644,8 +23644,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "list.write",
               "tweet.read",
+              "list.write",
               "users.read"
             ]
           },
@@ -23739,8 +23739,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
+              "users.read",
               "list.write"
             ]
           },
@@ -23849,9 +23849,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "tweet.read",
               "follows.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -23962,9 +23962,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "follows.read",
               "users.read",
-              "tweet.read",
-              "follows.read"
+              "tweet.read"
             ]
           },
           {
@@ -24055,8 +24055,8 @@
           {
             "OAuth2UserToken": [
               "follows.write",
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -24172,8 +24172,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "like.read",
+              "tweet.read",
               "users.read"
             ]
           },
@@ -24364,9 +24364,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "tweet.read",
               "like.write",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -24472,9 +24472,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
-              "list.read"
+              "list.read",
+              "users.read"
             ]
           },
           {
@@ -24627,8 +24627,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -24936,8 +24936,8 @@
           {
             "OAuth2UserToken": [
               "list.read",
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -25028,9 +25028,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
-              "list.read"
+              "list.read",
+              "tweet.read"
             ]
           },
           {
@@ -25120,9 +25120,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "list.write",
               "users.read",
-              "tweet.read"
+              "tweet.read",
+              "list.write"
             ]
           },
           {
@@ -25215,8 +25215,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "list.write",
+              "tweet.read",
               "users.read"
             ]
           },
@@ -25303,9 +25303,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "users.read",
               "dm.read",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -25395,8 +25395,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
               "users.read",
+              "dm.write",
               "tweet.read"
             ]
           },
@@ -25498,9 +25498,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
-              "tweet.write"
+              "tweet.write",
+              "tweet.read"
             ]
           },
           {
@@ -25591,9 +25591,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.write",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -25848,8 +25848,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -26358,8 +26358,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -26550,8 +26550,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
+              "users.read",
               "follows.write"
             ]
           },
@@ -26645,9 +26645,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "mute.write",
               "tweet.read",
-              "mute.write"
+              "users.read"
             ]
           },
           {
@@ -41082,6 +41082,7 @@
             "https://api.twitter.com/2/problems/invalid-rules": "#/components/schemas/InvalidRuleProblem",
             "https://api.x.com/2/problems/chat-permissions-unavailable": "#/components/schemas/ChatPermissionsUnavailableProblem",
             "https://api.x.com/2/problems/client-forbidden": "#/components/schemas/ClientForbiddenProblem",
+            "https://api.x.com/2/problems/connected-app-keys-required": "#/components/schemas/ConnectedAppKeysRequiredProblem",
             "https://api.x.com/2/problems/conversation-key-out-of-date": "#/components/schemas/ConversationKeyOutOfDateProblem",
             "https://api.x.com/2/problems/credits-depleted": "#/components/schemas/CreditsDepletedProblem",
             "https://api.x.com/2/problems/disallowed-resource": "#/components/schemas/DisallowedResourceProblem",
@@ -41191,6 +41192,7 @@
             "https://api.x.com/2/problems/recipient-xchat-setup-required": "#/components/schemas/ProblemRecipientXchatSetupRequiredProblem",
             "https://api.x.com/2/problems/unencrypted-send-not-allowed": "#/components/schemas/ProblemUnencryptedSendNotAllowedProblem",
             "https://api.x.com/2/problems/xchat-setup-required": "#/components/schemas/ProblemXchatSetupRequiredProblem",
+            "https://api.x.com/2/problems/connected-app-keys-required": "#/components/schemas/ProblemConnectedAppKeysRequiredProblem",
             "https://api.x.com/2/problems/dm-bad-attachment": "#/components/schemas/ProblemDmBadAttachmentProblem",
             "https://api.x.com/2/problems/dm-bad-cta": "#/components/schemas/ProblemDmBadCtaProblem",
             "https://api.x.com/2/problems/dm-bad-custom-profile": "#/components/schemas/ProblemDmBadCustomProfileProblem",
@@ -41337,6 +41339,9 @@
               "$ref": "#/components/schemas/XchatSetupRequiredProblem"
             },
             {
+              "$ref": "#/components/schemas/ConnectedAppKeysRequiredProblem"
+            },
+            {
               "$ref": "#/components/schemas/DmBadAttachmentProblem"
             },
             {
@@ -41480,6 +41485,7 @@
               "https://api.twitter.com/2/problems/invalid-rules": "#/components/schemas/InvalidRuleProblem",
               "https://api.x.com/2/problems/chat-permissions-unavailable": "#/components/schemas/ChatPermissionsUnavailableProblem",
               "https://api.x.com/2/problems/client-forbidden": "#/components/schemas/ClientForbiddenProblem",
+              "https://api.x.com/2/problems/connected-app-keys-required": "#/components/schemas/ConnectedAppKeysRequiredProblem",
               "https://api.x.com/2/problems/conversation-key-out-of-date": "#/components/schemas/ConversationKeyOutOfDateProblem",
               "https://api.x.com/2/problems/credits-depleted": "#/components/schemas/CreditsDepletedProblem",
               "https://api.x.com/2/problems/disallowed-resource": "#/components/schemas/DisallowedResourceProblem",
@@ -41589,6 +41595,7 @@
               "https://api.x.com/2/problems/recipient-xchat-setup-required": "#/components/schemas/RecipientXchatSetupRequiredProblem",
               "https://api.x.com/2/problems/unencrypted-send-not-allowed": "#/components/schemas/UnencryptedSendNotAllowedProblem",
               "https://api.x.com/2/problems/xchat-setup-required": "#/components/schemas/XchatSetupRequiredProblem",
+              "https://api.x.com/2/problems/connected-app-keys-required": "#/components/schemas/ConnectedAppKeysRequiredProblem",
               "https://api.x.com/2/problems/dm-bad-attachment": "#/components/schemas/DmBadAttachmentProblem",
               "https://api.x.com/2/problems/dm-bad-cta": "#/components/schemas/DmBadCtaProblem",
               "https://api.x.com/2/problems/dm-bad-custom-profile": "#/components/schemas/DmBadCustomProfileProblem",
@@ -50905,6 +50912,22 @@
             {
               "value": "https://api.x.com/2/problems/client-forbidden",
               "name": "HttpsColonSlashSlashApiXCom2ProblemsClientForbidden"
+            }
+          ]
+        }
+      },
+      "HttpsColonSlashSlashApiXCom2ProblemsConnectedAppKeysRequiredType": {
+        "enum": [
+          "https://api.x.com/2/problems/connected-app-keys-required"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "HttpsColonSlashSlashApiXCom2ProblemsConnectedAppKeysRequiredType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "https://api.x.com/2/problems/connected-app-keys-required",
+              "name": "HttpsColonSlashSlashApiXCom2ProblemsConnectedAppKeysRequired"
             }
           ]
         }
@@ -62008,6 +62031,7 @@
               "https://api.x.com/2/problems/recipient-xchat-setup-required",
               "https://api.x.com/2/problems/unencrypted-send-not-allowed",
               "https://api.x.com/2/problems/xchat-setup-required",
+              "https://api.x.com/2/problems/connected-app-keys-required",
               "https://api.x.com/2/problems/dm-bad-attachment",
               "https://api.x.com/2/problems/dm-bad-cta",
               "https://api.x.com/2/problems/dm-bad-custom-profile",
@@ -62185,6 +62209,10 @@
                 {
                   "value": "https://api.x.com/2/problems/xchat-setup-required",
                   "name": "HttpsColonSlashSlashApiXCom2ProblemsXchatSetupRequired"
+                },
+                {
+                  "value": "https://api.x.com/2/problems/connected-app-keys-required",
+                  "name": "HttpsColonSlashSlashApiXCom2ProblemsConnectedAppKeysRequired"
                 },
                 {
                   "value": "https://api.x.com/2/problems/dm-bad-attachment",
@@ -62478,6 +62506,7 @@
             "https://api.twitter.com/2/problems/invalid-rules": "#/components/schemas/InvalidRuleProblem",
             "https://api.x.com/2/problems/chat-permissions-unavailable": "#/components/schemas/ChatPermissionsUnavailableProblem",
             "https://api.x.com/2/problems/client-forbidden": "#/components/schemas/ClientForbiddenProblem",
+            "https://api.x.com/2/problems/connected-app-keys-required": "#/components/schemas/ConnectedAppKeysRequiredProblem",
             "https://api.x.com/2/problems/conversation-key-out-of-date": "#/components/schemas/ConversationKeyOutOfDateProblem",
             "https://api.x.com/2/problems/credits-depleted": "#/components/schemas/CreditsDepletedProblem",
             "https://api.x.com/2/problems/disallowed-resource": "#/components/schemas/DisallowedResourceProblem",
@@ -63660,6 +63689,35 @@
               },
               "type": {
                 "$ref": "#/components/schemas/HttpsColonSlashSlashApiXCom2ProblemsXchatSetupRequiredType"
+              }
+            }
+          }
+        ]
+      },
+      "ProblemConnectedAppKeysRequiredProblem": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Problem"
+          },
+          {
+            "required": [
+              "type",
+              "title",
+              "detail"
+            ],
+            "type": "object",
+            "properties": {
+              "detail": {
+                "type": "string"
+              },
+              "status": {
+                "type": "integer"
+              },
+              "title": {
+                "type": "string"
+              },
+              "type": {
+                "$ref": "#/components/schemas/HttpsColonSlashSlashApiXCom2ProblemsConnectedAppKeysRequiredType"
               }
             }
           }
@@ -65754,6 +65812,7 @@
               "calls.write": "Start, schedule, change, and cancel X calls for you, and answer invitations.",
               "developer.billing.manage": "Change your X API account billing settings, such as auto-recharge and your spend cap.",
               "developer.billing.read": "View your X API account billing, balance, and invoices.",
+              "developer.credentials.write": "Create apps for you and create or replace their keys, secrets, and tokens.",
               "developer.read": "View your developer accounts, apps, and settings.",
               "developer.write": "Create and manage your X Developer Platform account.",
               "dm.read": "Read all your Direct Messages.",
@@ -66111,6 +66170,28 @@
       "pattern": "^[0-9]{1,19}$",
       "type": "string",
       "description": "Unique identifier of a Community"
+    },
+    "ConnectedAppKeysRequiredProblem": {
+      "required": [
+        "type",
+        "title",
+        "detail"
+      ],
+      "type": "object",
+      "properties": {
+        "detail": {
+          "type": "string"
+        },
+        "status": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/components/schemas/HttpsColonSlashSlashApiXCom2ProblemsConnectedAppKeysRequiredType"
+        }
+      }
     },
     "ConversationKeyOutOfDateProblem": {
       "required": [
