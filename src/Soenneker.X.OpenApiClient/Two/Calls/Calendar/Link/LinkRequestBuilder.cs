@@ -22,7 +22,7 @@ namespace Soenneker.X.OpenApiClient.Two.Calls.Calendar.Link
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public LinkRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/2/calls/calendar/link", pathParameters)
+        public LinkRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/2/calls/calendar/link{?link_id*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,8 +30,31 @@ namespace Soenneker.X.OpenApiClient.Two.Calls.Calendar.Link
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public LinkRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/2/calls/calendar/link", rawUrl)
+        public LinkRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/2/calls/calendar/link{?link_id*}", rawUrl)
         {
+        }
+        /// <summary>
+        /// Unlinks a Google or Outlook calendar from the authenticated user&apos;s X Calls calendar. Pass link_id (from List Call Calendars) to unlink one specific linked calendar, or omit link_id to unlink every linked calendar for that provider. Idempotent: unlinking a calendar that is not currently linked succeeds.
+        /// </summary>
+        /// <returns>A <see cref="global::Soenneker.X.OpenApiClient.Models.UnlinkCallCalendarResponse"/></returns>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Soenneker.X.OpenApiClient.Models.Error">When receiving a 4XX or 5XX status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Soenneker.X.OpenApiClient.Models.UnlinkCallCalendarResponse?> DeleteAsync(Action<RequestConfiguration<global::Soenneker.X.OpenApiClient.Two.Calls.Calendar.Link.LinkRequestBuilder.LinkRequestBuilderDeleteQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Soenneker.X.OpenApiClient.Models.UnlinkCallCalendarResponse> DeleteAsync(Action<RequestConfiguration<global::Soenneker.X.OpenApiClient.Two.Calls.Calendar.Link.LinkRequestBuilder.LinkRequestBuilderDeleteQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToDeleteRequestInformation(requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "XXX", global::Soenneker.X.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Soenneker.X.OpenApiClient.Models.UnlinkCallCalendarResponse>(requestInfo, global::Soenneker.X.OpenApiClient.Models.UnlinkCallCalendarResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Links the Google or Outlook calendar the authenticated user has already connected in Grok to their X Calls calendar, replacing any existing link for that provider. If linking fails with a 409 Conflict because no Grok account is linked or the Google or Outlook calendar connector is not connected (or needs reconnecting) in Grok, prompt the user to connect that calendar connector in Grok first and then retry.
@@ -57,6 +80,25 @@ namespace Soenneker.X.OpenApiClient.Two.Calls.Calendar.Link
                 { "XXX", global::Soenneker.X.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Soenneker.X.OpenApiClient.Models.LinkCallCalendarResponse>(requestInfo, global::Soenneker.X.OpenApiClient.Models.LinkCallCalendarResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Unlinks a Google or Outlook calendar from the authenticated user&apos;s X Calls calendar. Pass link_id (from List Call Calendars) to unlink one specific linked calendar, or omit link_id to unlink every linked calendar for that provider. Idempotent: unlinking a calendar that is not currently linked succeeds.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Soenneker.X.OpenApiClient.Two.Calls.Calendar.Link.LinkRequestBuilder.LinkRequestBuilderDeleteQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Soenneker.X.OpenApiClient.Two.Calls.Calendar.Link.LinkRequestBuilder.LinkRequestBuilderDeleteQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            var requestInfo = new RequestInformation(Method.DELETE, "{+baseurl}/2/calls/calendar/link?provider={provider}{&link_id*}", PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            return requestInfo;
         }
         /// <summary>
         /// Links the Google or Outlook calendar the authenticated user has already connected in Grok to their X Calls calendar, replacing any existing link for that provider. If linking fails with a 409 Conflict because no Grok account is linked or the Google or Outlook calendar connector is not connected (or needs reconnecting) in Grok, prompt the user to connect that calendar connector in Grok first and then retry.
@@ -88,6 +130,26 @@ namespace Soenneker.X.OpenApiClient.Two.Calls.Calendar.Link
         public global::Soenneker.X.OpenApiClient.Two.Calls.Calendar.Link.LinkRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.X.OpenApiClient.Two.Calls.Calendar.Link.LinkRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Unlinks a Google or Outlook calendar from the authenticated user&apos;s X Calls calendar. Pass link_id (from List Call Calendars) to unlink one specific linked calendar, or omit link_id to unlink every linked calendar for that provider. Idempotent: unlinking a calendar that is not currently linked succeeds.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class LinkRequestBuilderDeleteQueryParameters 
+        {
+            /// <summary>Opaque identifier of one linked calendar row to unlink (from List Call Calendars). Omit to unlink all calendars for that provider.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("link_id")]
+            public string? LinkId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("link_id")]
+            public string LinkId { get; set; }
+#endif
+            /// <summary>Calendar provider to unlink: google or outlook.</summary>
+            [QueryParameter("provider")]
+            public global::Soenneker.X.OpenApiClient.Models.UnlinkCallCalendarProviderParameter? Provider { get; set; }
         }
     }
 }

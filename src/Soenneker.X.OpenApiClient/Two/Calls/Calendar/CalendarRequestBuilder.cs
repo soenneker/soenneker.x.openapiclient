@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.X.OpenApiClient.Two.Calls.Calendar.Link;
+using Soenneker.X.OpenApiClient.Two.Calls.Calendar.Links;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -19,6 +20,11 @@ namespace Soenneker.X.OpenApiClient.Two.Calls.Calendar
         public global::Soenneker.X.OpenApiClient.Two.Calls.Calendar.Link.LinkRequestBuilder Link
         {
             get => new global::Soenneker.X.OpenApiClient.Two.Calls.Calendar.Link.LinkRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The links property</summary>
+        public global::Soenneker.X.OpenApiClient.Two.Calls.Calendar.Links.LinksRequestBuilder Links
+        {
+            get => new global::Soenneker.X.OpenApiClient.Two.Calls.Calendar.Links.LinksRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.X.OpenApiClient.Two.Calls.Calendar.CalendarRequestBuilder"/> and sets the default values.

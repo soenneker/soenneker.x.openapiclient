@@ -57,7 +57,7 @@ namespace Soenneker.X.OpenApiClient.Two.Users.Item.Public_keys
             return await RequestAdapter.SendAsync<global::Soenneker.X.OpenApiClient.Models.GetUsersPublicKeyResponse>(requestInfo, global::Soenneker.X.OpenApiClient.Models.GetUsersPublicKeyResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Registers a user&apos;s public key for X Chat encryption.
+        /// Registers a user&apos;s public key for X Chat encryption.If the account already has a key, the new key replaces it. X&apos;s apps then use only the new key, so the owner is locked out of X Chat unless you back up the new private key with a passcode, using the new key&apos;s `juicebox_config`.To set up X Chat, first call Get User Public Keys (`GET /2/users/{id}/public_keys`), and reuse the existing key if there is one. To rotate keys, back up the new private key and keep the old one, because messages encrypted to the old key still need it.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.X.OpenApiClient.Models.AddUserPublicKeyResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -101,7 +101,7 @@ namespace Soenneker.X.OpenApiClient.Two.Users.Item.Public_keys
             return requestInfo;
         }
         /// <summary>
-        /// Registers a user&apos;s public key for X Chat encryption.
+        /// Registers a user&apos;s public key for X Chat encryption.If the account already has a key, the new key replaces it. X&apos;s apps then use only the new key, so the owner is locked out of X Chat unless you back up the new private key with a passcode, using the new key&apos;s `juicebox_config`.To set up X Chat, first call Get User Public Keys (`GET /2/users/{id}/public_keys`), and reuse the existing key if there is one. To rotate keys, back up the new private key and keep the old one, because messages encrypted to the old key still need it.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -19,6 +19,8 @@ namespace Soenneker.X.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("account_email") is null) { _explicitNullValueAccountEmail = default!; _explicitNullProperties?.Remove("account_email"); }
             else if (parseNode.GetChildNode("account_email") is { } nullNodeAccountEmail && nullNodeAccountEmail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AccountEmail = null;
+            if (parseNode.GetChildNode("exclude_from_busy") is null) { _explicitNullValueExcludeFromBusy = default!; _explicitNullProperties?.Remove("exclude_from_busy"); }
+            else if (parseNode.GetChildNode("exclude_from_busy") is { } nullNodeExcludeFromBusy && nullNodeExcludeFromBusy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExcludeFromBusy = null;
             if (parseNode.GetChildNode("linked_at") is null) { _explicitNullValueLinkedAt = default!; _explicitNullProperties?.Remove("linked_at"); }
             else if (parseNode.GetChildNode("linked_at") is { } nullNodeLinkedAt && nullNodeLinkedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LinkedAt = null;
             if (parseNode.GetChildNode("link_id") is null) { _explicitNullValueLinkId = default!; _explicitNullProperties?.Remove("link_id"); }
@@ -31,6 +33,8 @@ namespace Soenneker.X.OpenApiClient.Models
             else if (parseNode.GetChildNode("source") is { } nullNodeSource && nullNodeSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Source = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
+            if (parseNode.GetChildNode("write_target") is null) { _explicitNullValueWriteTarget = default!; _explicitNullProperties?.Remove("write_target"); }
+            else if (parseNode.GetChildNode("write_target") is { } nullNodeWriteTarget && nullNodeWriteTarget.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WriteTarget = null;
         }
 
         /// <summary>Email address of the linked calendar account, when reported.</summary>
@@ -43,6 +47,9 @@ namespace Soenneker.X.OpenApiClient.Models
         public string AccountEmail { get => _explicitNullValueAccountEmail; set { _explicitNullValueAccountEmail = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("account_email"); else _explicitNullProperties?.Remove("account_email"); } }
         private string _explicitNullValueAccountEmail = default!;
 #endif
+        /// <summary>Whether events from this linked calendar are excluded from availability checks, when reported.</summary>
+        public bool? ExcludeFromBusy { get => _explicitNullValueExcludeFromBusy; set { _explicitNullValueExcludeFromBusy = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("exclude_from_busy"); else _explicitNullProperties?.Remove("exclude_from_busy"); } }
+        private bool? _explicitNullValueExcludeFromBusy = default!;
         /// <summary>When the calendar was linked (RFC 3339).</summary>
         public DateTimeOffset? LinkedAt { get => _explicitNullValueLinkedAt; set { _explicitNullValueLinkedAt = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("linked_at"); else _explicitNullProperties?.Remove("linked_at"); } }
         private DateTimeOffset? _explicitNullValueLinkedAt = default!;
@@ -89,6 +96,9 @@ namespace Soenneker.X.OpenApiClient.Models
         public string Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private string _explicitNullValueStatus = default!;
 #endif
+        /// <summary>Whether this linked calendar is the write-back target for scheduled calls, when reported.</summary>
+        public bool? WriteTarget { get => _explicitNullValueWriteTarget; set { _explicitNullValueWriteTarget = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("write_target"); else _explicitNullProperties?.Remove("write_target"); } }
+        private bool? _explicitNullValueWriteTarget = default!;
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -105,15 +115,17 @@ namespace Soenneker.X.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "account_email", n => { AccountEmail = n.GetStringValue(); } },
+                { "exclude_from_busy", n => { ExcludeFromBusy = n.GetBoolValue(); } },
                 { "link_id", n => { LinkId = n.GetStringValue(); } },
                 { "linked_at", n => { LinkedAt = n.GetDateTimeOffsetValue(); } },
                 { "provider", n => { Provider = n.GetStringValue(); } },
                 { "read_only", n => { ReadOnly = n.GetBoolValue(); } },
                 { "source", n => { Source = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
+                { "write_target", n => { WriteTarget = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -124,12 +136,14 @@ namespace Soenneker.X.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("account_email", AccountEmail);
+            writer.WriteBoolValue("exclude_from_busy", ExcludeFromBusy);
             writer.WriteDateTimeOffsetValue("linked_at", LinkedAt);
             writer.WriteStringValue("link_id", LinkId);
             writer.WriteStringValue("provider", Provider);
             writer.WriteBoolValue("read_only", ReadOnly);
             writer.WriteStringValue("source", Source);
-            writer.WriteStringValue("status", Status);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteStringValue("status", Status);
+            writer.WriteBoolValue("write_target", WriteTarget);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

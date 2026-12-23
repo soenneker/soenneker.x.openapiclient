@@ -285,10 +285,10 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "dm.write",
               "users.read",
-              "dm.read"
+              "tweet.read",
+              "dm.read",
+              "dm.write"
             ]
           },
           {
@@ -377,10 +377,10 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "dm.write",
               "users.read",
-              "dm.read"
+              "tweet.read",
+              "dm.read",
+              "dm.write"
             ]
           },
           {
@@ -1908,8 +1908,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -2210,8 +2210,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -2670,8 +2670,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -2756,8 +2756,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -2917,8 +2917,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -3073,8 +3073,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -3237,8 +3237,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -3516,8 +3516,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -3857,8 +3857,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -3945,8 +3945,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -4235,6 +4235,87 @@
       }
     },
     "/2/calls/calendar/link": {
+      "delete": {
+        "tags": [
+          "Calls"
+        ],
+        "summary": "Unlink a Call Calendar",
+        "description": "Unlinks a Google or Outlook calendar from the authenticated user\u0027s X Calls calendar. Pass link_id (from List Call Calendars) to unlink one specific linked calendar, or omit link_id to unlink every linked calendar for that provider. Idempotent: unlinking a calendar that is not currently linked succeeds.",
+        "operationId": "UnlinkCallCalendar",
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "query",
+            "description": "Calendar provider to unlink: google or outlook.",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UnlinkCallCalendarProviderParameter"
+            }
+          },
+          {
+            "name": "link_id",
+            "in": "query",
+            "description": "Opaque identifier of one linked calendar row to unlink (from List Call Calendars). Omit to unlink all calendars for that provider.",
+            "schema": {
+              "pattern": "^[A-Za-z0-9_-]{1,32}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "headers": {
+              "api-version": {
+                "$ref": "#/components/headers/ApiVersion"
+              },
+              "x-request-id": {
+                "$ref": "#/components/headers/XRequestId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnlinkCallCalendarResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request has failed.",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              },
+              "api-version": {
+                "$ref": "#/components/headers/ApiVersion"
+              },
+              "x-request-id": {
+                "$ref": "#/components/headers/XRequestId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              },
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2UserToken": [
+              "calls.calendar.write"
+            ]
+          }
+        ]
+      },
       "post": {
         "tags": [
           "Calls"
@@ -4267,6 +4348,69 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/LinkCallCalendarResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request has failed.",
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              },
+              "api-version": {
+                "$ref": "#/components/headers/ApiVersion"
+              },
+              "x-request-id": {
+                "$ref": "#/components/headers/XRequestId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              },
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2UserToken": [
+              "calls.calendar.write"
+            ]
+          }
+        ]
+      }
+    },
+    "/2/calls/calendar/links": {
+      "get": {
+        "tags": [
+          "Calls"
+        ],
+        "summary": "List Call Calendars",
+        "description": "Returns the Google and Outlook calendars currently linked to the authenticated user\u0027s X Calls calendar, including each link\u0027s provider, account_email, link_id, status (linked or revoked), source (grok or direct), write_target, and exclude_from_busy. Pass a link\u0027s link_id to Unlink a Call Calendar to remove that specific calendar. Needs the calls.calendar.write scope.",
+        "operationId": "ListCallCalendars",
+        "responses": {
+          "200": {
+            "description": "The request has succeeded.",
+            "headers": {
+              "api-version": {
+                "$ref": "#/components/headers/ApiVersion"
+              },
+              "x-request-id": {
+                "$ref": "#/components/headers/XRequestId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListCallCalendarsResponse"
                 }
               }
             }
@@ -5298,8 +5442,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.read",
-              "users.read"
+              "users.read",
+              "dm.read"
             ]
           },
           {
@@ -5397,9 +5541,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "dm.write",
               "users.read",
-              "dm.write"
+              "tweet.read"
             ]
           },
           {
@@ -5559,9 +5703,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
+              "users.read",
               "tweet.read",
-              "users.read"
+              "dm.write"
             ]
           },
           {
@@ -5648,9 +5792,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
-              "dm.read"
+              "dm.read",
+              "users.read"
             ]
           },
           {
@@ -5739,9 +5883,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "dm.write",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -5839,9 +5983,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "tweet.read",
-              "dm.read",
-              "users.read"
+              "dm.read"
             ]
           },
           {
@@ -5930,9 +6074,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "tweet.read",
               "dm.write",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -6033,9 +6177,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "tweet.read",
-              "dm.write",
-              "users.read"
+              "dm.write"
             ]
           },
           {
@@ -6137,8 +6281,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "users.read",
-              "dm.write"
+              "dm.write",
+              "users.read"
             ]
           },
           {
@@ -6229,9 +6373,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "tweet.read",
               "dm.write",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -6322,9 +6466,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "dm.write",
               "tweet.read",
-              "users.read",
-              "dm.write"
+              "users.read"
             ]
           },
           {
@@ -6415,8 +6559,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
               "users.read",
+              "dm.write",
               "tweet.read"
             ]
           },
@@ -6509,8 +6653,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "users.read",
-              "dm.write"
+              "dm.write",
+              "users.read"
             ]
           },
           {
@@ -6599,9 +6743,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "dm.write",
               "users.read",
-              "tweet.read",
-              "dm.write"
+              "tweet.read"
             ]
           },
           {
@@ -6692,9 +6836,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "dm.write",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -6798,8 +6942,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "tweet.read",
-              "dm.read"
+              "dm.read",
+              "tweet.read"
             ]
           },
           {
@@ -6890,9 +7034,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
+              "users.read",
               "tweet.read",
-              "users.read"
+              "dm.write"
             ]
           },
           {
@@ -6983,9 +7127,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
+              "tweet.read",
               "users.read",
-              "tweet.read"
+              "dm.write"
             ]
           },
           {
@@ -7079,9 +7223,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.read",
+              "tweet.read",
               "users.read",
-              "tweet.read"
+              "dm.read"
             ]
           },
           {
@@ -7172,9 +7316,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
               "users.read",
-              "tweet.read"
+              "tweet.read",
+              "dm.write"
             ]
           },
           {
@@ -7454,8 +7598,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "dm.write",
+              "tweet.read",
               "users.read"
             ]
           },
@@ -7547,8 +7691,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "dm.write",
-              "tweet.read"
+              "tweet.read",
+              "dm.write"
             ]
           },
           {
@@ -7824,8 +7968,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "dm.write",
+              "tweet.read",
               "users.read"
             ]
           },
@@ -7936,9 +8080,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "dm.write",
               "users.read",
-              "tweet.read",
-              "dm.write"
+              "tweet.read"
             ]
           },
           {
@@ -8028,8 +8172,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
+              "tweet.read",
               "dm.write"
             ]
           },
@@ -8121,9 +8265,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "dm.write",
               "tweet.read",
-              "dm.write"
+              "users.read"
             ]
           },
           {
@@ -8309,8 +8453,8 @@
           {
             "OAuth2UserToken": [
               "dm.write",
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -8401,9 +8545,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
               "tweet.read",
-              "users.read"
+              "users.read",
+              "dm.write"
             ]
           },
           {
@@ -8483,9 +8627,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
               "users.read",
-              "tweet.read"
+              "tweet.read",
+              "dm.write"
             ]
           },
           {
@@ -8576,9 +8720,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
-              "dm.write"
+              "dm.write",
+              "tweet.read"
             ]
           },
           {
@@ -8670,8 +8814,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "tweet.read",
-              "dm.write"
+              "dm.write",
+              "tweet.read"
             ]
           },
           {
@@ -9205,9 +9349,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.read",
               "tweet.read",
-              "users.read"
+              "users.read",
+              "dm.read"
             ]
           },
           {
@@ -9291,9 +9435,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.read",
+              "users.read",
               "tweet.read",
-              "users.read"
+              "dm.read"
             ]
           },
           {
@@ -9375,8 +9519,8 @@
           {
             "OAuth2UserToken": [
               "dm.write",
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -9450,9 +9594,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
-              "dm.read"
+              "dm.read",
+              "users.read"
             ]
           },
           {
@@ -9529,9 +9673,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "dm.write",
               "users.read",
-              "tweet.read"
+              "tweet.read",
+              "dm.write"
             ]
           },
           {
@@ -9721,9 +9865,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "users.read",
               "list.read",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -10849,8 +10993,8 @@
           {
             "OAuth2UserToken": [
               "dm.read",
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -10956,9 +11100,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "dm.write",
               "tweet.read",
-              "users.read",
-              "dm.write"
+              "users.read"
             ]
           },
           {
@@ -11063,9 +11207,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "dm.write",
               "tweet.read",
-              "dm.write"
+              "users.read"
             ]
           },
           {
@@ -11195,9 +11339,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "dm.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -11318,9 +11462,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "dm.read",
-              "tweet.read",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -11488,8 +11632,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "dm.read",
+              "users.read",
               "tweet.read"
             ]
           },
@@ -12042,10 +12186,10 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "users.read",
               "list.read",
-              "list.write",
-              "tweet.read"
+              "list.write"
             ]
           },
           {
@@ -12215,9 +12359,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "tweet.read",
               "list.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -12310,8 +12454,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "list.write",
+              "tweet.read",
               "users.read"
             ]
           },
@@ -12419,9 +12563,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "list.read",
               "tweet.read",
-              "users.read"
+              "users.read",
+              "list.read"
             ]
           },
           {
@@ -12531,9 +12675,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
-              "list.read"
+              "list.read",
+              "tweet.read"
             ]
           },
           {
@@ -12623,9 +12767,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "list.write",
-              "users.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -12718,9 +12862,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "list.write",
               "users.read",
-              "tweet.read",
-              "list.write"
+              "tweet.read"
             ]
           },
           {
@@ -12837,9 +12981,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "list.read",
               "tweet.read",
-              "users.read",
-              "list.read"
+              "users.read"
             ]
           },
           {
@@ -14532,8 +14676,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -15279,9 +15423,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "tweet.write",
-              "users.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -15374,9 +15518,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.write",
+              "tweet.read",
               "users.read",
-              "tweet.read"
+              "tweet.write"
             ]
           },
           {
@@ -15454,9 +15598,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "tweet.write",
               "users.read",
-              "tweet.write"
+              "tweet.read"
             ]
           },
           {
@@ -15920,8 +16064,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -16094,9 +16238,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "space.read",
               "users.read",
-              "tweet.read",
-              "space.read"
+              "tweet.read"
             ]
           },
           {
@@ -16191,9 +16335,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "space.read",
               "users.read",
-              "tweet.read",
-              "space.read"
+              "tweet.read"
             ]
           },
           {
@@ -16305,8 +16449,8 @@
           {
             "OAuth2UserToken": [
               "space.read",
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -16395,9 +16539,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "space.read",
+              "users.read",
               "tweet.read",
-              "users.read"
+              "space.read"
             ]
           },
           {
@@ -16506,9 +16650,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "space.read",
+              "users.read",
               "tweet.read",
-              "users.read"
+              "space.read"
             ]
           }
         ]
@@ -16622,8 +16766,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "space.read",
+              "tweet.read",
               "users.read"
             ]
           },
@@ -16996,8 +17140,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.write",
+              "users.read",
               "tweet.read"
             ]
           },
@@ -19216,8 +19360,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -20046,8 +20190,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -20158,9 +20302,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
-              "like.read"
+              "like.read",
+              "tweet.read"
             ]
           },
           {
@@ -20290,8 +20434,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -20402,8 +20546,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -20620,8 +20764,8 @@
           {
             "OAuth2UserToken": [
               "tweet.moderate.write",
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -20952,8 +21096,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -21425,8 +21569,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "follows.read",
               "tweet.read",
+              "follows.read",
               "users.read"
             ]
           },
@@ -21498,8 +21642,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -21590,9 +21734,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "tweet.read",
               "dm.read",
-              "tweet.read"
+              "users.read"
             ]
           },
           {
@@ -21698,8 +21842,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "timeline.read"
+              "timeline.read",
+              "tweet.read"
             ]
           },
           {
@@ -21806,8 +21950,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -21898,8 +22042,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -22008,8 +22152,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -22118,8 +22262,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
+              "tweet.read",
               "block.read"
             ]
           },
@@ -22207,9 +22351,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "block.write",
               "tweet.read",
-              "block.write"
+              "users.read"
             ]
           },
           {
@@ -22425,9 +22569,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "users.read",
               "bookmark.write",
-              "users.read"
+              "tweet.read"
             ]
           }
         ]
@@ -22632,8 +22776,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "bookmark.write",
-              "users.read"
+              "users.read",
+              "bookmark.write"
             ]
           }
         ]
@@ -22740,8 +22884,8 @@
           {
             "OAuth2UserToken": [
               "bookmark.read",
-              "users.read",
-              "tweet.read"
+              "tweet.read",
+              "users.read"
             ]
           },
           {
@@ -22835,9 +22979,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "bookmark.write",
-              "tweet.read",
-              "users.read"
+              "tweet.read"
             ]
           }
         ]
@@ -23097,8 +23241,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -23282,8 +23426,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -23443,9 +23587,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "users.read",
               "dm.write",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -23552,9 +23696,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "list.read",
               "tweet.read",
-              "users.read"
+              "users.read",
+              "list.read"
             ]
           },
           {
@@ -23644,9 +23788,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "users.read",
-              "list.write"
+              "list.write",
+              "tweet.read"
             ]
           },
           {
@@ -23849,9 +23993,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
               "follows.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -23963,8 +24107,8 @@
           {
             "OAuth2UserToken": [
               "follows.read",
-              "tweet.read",
-              "users.read"
+              "users.read",
+              "tweet.read"
             ]
           },
           {
@@ -24172,9 +24316,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "like.read",
               "tweet.read",
-              "users.read"
+              "users.read",
+              "like.read"
             ]
           },
           {
@@ -24272,9 +24416,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "like.write",
               "tweet.read",
-              "users.read"
+              "users.read",
+              "like.write"
             ]
           },
           {
@@ -24364,9 +24508,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "users.read",
-              "like.write",
-              "tweet.read"
+              "like.write"
             ]
           },
           {
@@ -24472,8 +24616,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "list.read",
               "tweet.read",
+              "list.read",
               "users.read"
             ]
           },
@@ -24737,9 +24881,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "mute.read",
+              "tweet.read",
               "users.read",
-              "tweet.read"
+              "mute.read"
             ]
           },
           {
@@ -24826,9 +24970,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
-              "mute.write"
+              "mute.write",
+              "users.read"
             ]
           },
           {
@@ -25028,8 +25172,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "list.read",
+              "users.read",
               "tweet.read"
             ]
           },
@@ -25120,9 +25264,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "tweet.read",
+              "users.read",
               "list.write",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -25215,9 +25359,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "users.read",
               "list.write",
-              "tweet.read",
-              "users.read"
+              "tweet.read"
             ]
           },
           {
@@ -25318,7 +25462,7 @@
           "Chat"
         ],
         "summary": "Add Public Key",
-        "description": "Registers a user\u0027s public key for X Chat encryption.",
+        "description": "Registers a user\u0027s public key for X Chat encryption.\n\nIf the account already has a key, the new key replaces it. X\u0027s apps then use only the new key, so the owner is locked out of X Chat unless you back up the new private key with a passcode, using the new key\u0027s \u0060juicebox_config\u0060.\n\nTo set up X Chat, first call Get User Public Keys (\u0060GET /2/users/{id}/public_keys\u0060), and reuse the existing key if there is one. To rotate keys, back up the new private key and keep the old one, because messages encrypted to the old key still need it.",
         "externalDocs": {
           "url": "https://developer.x.com/"
         },
@@ -25396,8 +25540,8 @@
           {
             "OAuth2UserToken": [
               "users.read",
-              "tweet.read",
-              "dm.write"
+              "dm.write",
+              "tweet.read"
             ]
           },
           {
@@ -25498,9 +25642,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.read",
               "users.read",
-              "tweet.write",
-              "tweet.read"
+              "tweet.write"
             ]
           },
           {
@@ -25591,9 +25735,9 @@
         "security": [
           {
             "OAuth2UserToken": [
+              "tweet.write",
               "users.read",
-              "tweet.read",
-              "tweet.write"
+              "tweet.read"
             ]
           },
           {
@@ -25759,8 +25903,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.write",
-              "broadcast.read"
+              "broadcast.read",
+              "broadcast.write"
             ]
           },
           {
@@ -26031,8 +26175,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "broadcast.read",
-              "broadcast.write"
+              "broadcast.write",
+              "broadcast.read"
             ]
           },
           {
@@ -26455,8 +26599,8 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
               "tweet.read",
+              "users.read",
               "block.write"
             ]
           },
@@ -26550,9 +26694,9 @@
         "security": [
           {
             "OAuth2UserToken": [
-              "users.read",
+              "follows.write",
               "tweet.read",
-              "follows.write"
+              "users.read"
             ]
           },
           {
@@ -26646,8 +26790,8 @@
           {
             "OAuth2UserToken": [
               "tweet.read",
-              "users.read",
-              "mute.write"
+              "mute.write",
+              "users.read"
             ]
           },
           {
@@ -38707,7 +38851,12 @@
             "type": "string",
             "description": "Email address of the linked calendar account, when reported."
           },
+          "exclude_from_busy": {
+            "type": "boolean",
+            "description": "Whether events from this linked calendar are excluded from availability checks, when reported."
+          },
           "link_id": {
+            "pattern": "^[A-Za-z0-9_-]{1,32}$",
             "type": "string",
             "description": "Opaque identifier for this linked calendar row, when reported."
           },
@@ -38731,6 +38880,10 @@
           "status": {
             "type": "string",
             "description": "State of the link: linked or revoked."
+          },
+          "write_target": {
+            "type": "boolean",
+            "description": "Whether this linked calendar is the write-back target for scheduled calls, when reported."
           }
         },
         "additionalProperties": false
@@ -38787,6 +38940,75 @@
             "$ref": "#/components/schemas/ListBroadcastsResponseMeta"
           }
         }
+      },
+      "ListCallCalendarsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListCallCalendarsResponseData"
+            }
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ListCallCalendarsResponseMeta"
+          }
+        }
+      },
+      "ListCallCalendarsResponseData": {
+        "required": [
+          "provider",
+          "status",
+          "source"
+        ],
+        "type": "object",
+        "properties": {
+          "account_email": {
+            "type": "string",
+            "description": "Email address of the linked calendar account, when reported."
+          },
+          "exclude_from_busy": {
+            "type": "boolean",
+            "description": "Whether events from this linked calendar are excluded from availability checks, when reported."
+          },
+          "link_id": {
+            "pattern": "^[A-Za-z0-9_-]{1,32}$",
+            "type": "string",
+            "description": "Opaque identifier for this linked calendar row, when reported."
+          },
+          "linked_at": {
+            "type": "string",
+            "description": "When the calendar was linked (RFC 3339).",
+            "format": "date-time"
+          },
+          "provider": {
+            "type": "string",
+            "description": "Calendar provider that was linked: google or outlook."
+          },
+          "read_only": {
+            "type": "boolean",
+            "description": "Whether the linked calendar is read-only, when reported."
+          },
+          "source": {
+            "type": "string",
+            "description": "How the calendar was linked: grok or direct."
+          },
+          "status": {
+            "type": "string",
+            "description": "State of the link: linked or revoked."
+          },
+          "write_target": {
+            "type": "boolean",
+            "description": "Whether this linked calendar is the write-back target for scheduled calls, when reported."
+          }
+        },
+        "additionalProperties": false
       },
       "ListLiveCategoriesResponse": {
         "type": "object",
@@ -44201,6 +44423,33 @@
           }
         }
       },
+      "UnlinkCallCalendarResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/UnlinkCallCalendarResponseData"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "UnlinkCallCalendarResponseData": {
+        "required": [
+          "unlinked"
+        ],
+        "type": "object",
+        "properties": {
+          "unlinked": {
+            "type": "boolean",
+            "description": "Whether the calendar link was unlinked."
+          }
+        },
+        "additionalProperties": false
+      },
       "UnmuteBroadcastChatUserResponse": {
         "type": "object",
         "properties": {
@@ -49110,6 +49359,16 @@
             "type": "string",
             "description": "Pagination token for the next page of results."
           },
+          "result_count": {
+            "type": "integer",
+            "description": "Number of items in the data array.",
+            "format": "int32"
+          }
+        }
+      },
+      "ListCallCalendarsResponseMeta": {
+        "type": "object",
+        "properties": {
           "result_count": {
             "type": "integer",
             "description": "Number of items in the data array.",
@@ -55925,6 +56184,27 @@
             {
               "value": "valid",
               "name": "Valid"
+            }
+          ]
+        }
+      },
+      "UnlinkCallCalendarProviderParameter": {
+        "enum": [
+          "google",
+          "outlook"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UnlinkCallCalendarProviderParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "google",
+              "name": "Google"
+            },
+            {
+              "value": "outlook",
+              "name": "Outlook"
             }
           ]
         }
