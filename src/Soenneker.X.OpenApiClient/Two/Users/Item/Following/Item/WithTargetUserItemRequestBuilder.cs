@@ -34,7 +34,7 @@ namespace Soenneker.X.OpenApiClient.Two.Users.Item.Following.Item
         {
         }
         /// <summary>
-        /// Causes the authenticated user to unfollow a specific user by their ID.
+        /// Causes the authenticated User to unfollow the target User. It does not change whether the target User follows them, unlike blocking and then unblocking. Each call unfollows one account: unfollow only accounts the authenticated User named or approved, because finding or reviewing accounts is not approval to unfollow them.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.X.OpenApiClient.Models.UnfollowUserResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -57,7 +57,7 @@ namespace Soenneker.X.OpenApiClient.Two.Users.Item.Following.Item
             return await RequestAdapter.SendAsync<global::Soenneker.X.OpenApiClient.Models.UnfollowUserResponse>(requestInfo, global::Soenneker.X.OpenApiClient.Models.UnfollowUserResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Causes the authenticated user to unfollow a specific user by their ID.
+        /// Causes the authenticated User to unfollow the target User. It does not change whether the target User follows them, unlike blocking and then unblocking. Each call unfollows one account: unfollow only accounts the authenticated User named or approved, because finding or reviewing accounts is not approval to unfollow them.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

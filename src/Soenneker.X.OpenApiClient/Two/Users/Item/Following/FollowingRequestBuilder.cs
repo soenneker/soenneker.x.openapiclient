@@ -70,7 +70,7 @@ namespace Soenneker.X.OpenApiClient.Two.Users.Item.Following
             return await RequestAdapter.SendAsync<global::Soenneker.X.OpenApiClient.Models.GetUsersFollowingResponse>(requestInfo, global::Soenneker.X.OpenApiClient.Models.GetUsersFollowingResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Causes the authenticated user to follow a specific User by their ID.
+        /// Causes the authenticated User to follow the target User. Each call follows one account: follow only accounts the authenticated User named or approved, because finding or reviewing accounts is not approval to follow them.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.X.OpenApiClient.Models.FollowUserResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -114,7 +114,7 @@ namespace Soenneker.X.OpenApiClient.Two.Users.Item.Following
             return requestInfo;
         }
         /// <summary>
-        /// Causes the authenticated user to follow a specific User by their ID.
+        /// Causes the authenticated User to follow the target User. Each call follows one account: follow only accounts the authenticated User named or approved, because finding or reviewing accounts is not approval to follow them.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
